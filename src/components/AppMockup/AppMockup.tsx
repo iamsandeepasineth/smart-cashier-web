@@ -95,11 +95,11 @@ function TitleBar() {
 function Sidebar() {
   return (
     <aside className="flex w-60 shrink-0 flex-col gap-1 overflow-hidden border-r border-app-border p-4">
-      <div className="mb-4 flex shrink-0 flex-col items-center gap-2">
-        <span className="grid h-20 w-20 place-items-center rounded-md border border-app-border bg-white text-app-fg">
-          <Store size={30} strokeWidth={1.5} />
+      <div className="mb-3 flex shrink-0 flex-col items-center gap-1.5">
+        <span className="grid h-16 w-16 place-items-center rounded-md border border-app-border bg-white text-app-fg">
+          <Store size={26} strokeWidth={1.5} />
         </span>
-        <p className="m-0 text-center text-[18px] font-semibold leading-tight">Demo Mobile Shop</p>
+        <p className="m-0 text-center text-[16px] font-semibold leading-tight">Demo Mobile Shop</p>
       </div>
 
       <div className="mb-2 flex shrink-0 items-center gap-3 rounded-xl border border-app-border bg-white p-3">

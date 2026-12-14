@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Info } from "lucide-react";
 import { PRICING, PRICING_DEFAULTS } from "../config/pricing";
 import { calculatePrice, formatRs, type PriceInput, type PriceResult } from "../lib/pricing";
@@ -193,7 +193,7 @@ export function Pricing() {
         </div>
 
         {/* Summary */}
-        <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5 rounded-3xl bg-ink p-[clamp(20px,3.5vw,32px)] text-white">
+        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-3xl bg-ink p-[clamp(20px,3.5vw,32px)] text-white">
           <fieldset className="m-0 min-w-0 border-0 p-0">
             <legend className="sr-only">{t("pricing.billingPeriod")}</legend>
             <div className="grid grid-cols-2 gap-1 rounded-full bg-ink-2 p-1">
@@ -249,11 +249,11 @@ export function Pricing() {
               href={whatsappLink(quoteMessage(i18n, r))}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-[clamp(13px,3.9vw,16px)] font-semibold text-ink no-underline transition-colors hover:bg-soft"
+              className="inline-flex h-14 min-w-0 items-center justify-center gap-2 rounded-full bg-white px-4 font-semibold text-ink no-underline transition-colors hover:bg-soft"
             >
-              <span className="text-whatsapp"><WhatsAppIcon /></span>
-              {t("pricing.quoteCta")}
-              <span className="hidden sm:inline-flex"><ArrowIcon /></span>
+              <span className="shrink-0 text-whatsapp"><WhatsAppIcon /></span>
+              <FitText text={t("pricing.quoteCta")} />
+              <span className="hidden shrink-0 sm:inline-flex"><ArrowIcon /></span>
             </a>
           )}
         </div>
@@ -279,5 +279,39 @@ function Stepper(props: { label: string; hint: string; value: number; min: numbe
         <button type="button" className={btn} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={t("pricing.add", { noun })}>+</button>
       </div>
     </div>
+  );
+}
+
+/**
+ * One line of text that shrinks its font (16px down to 11px) until it fits the space
+ * it is given. Used where a longer translation would otherwise wrap or spill out.
+ */
+function FitText({ text, max = 16, min = 11 }: { text: string; max?: number; min?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!el || !box) return;
+    const fit = () => {
+      let size = max;
+      el.style.fontSize = `${size}px`;
+      while (el.scrollWidth > el.clientWidth && size > min) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    // The parent's width is set by the layout, not by this text, so watching it cannot loop.
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit); // re-measure once the Sinhala web font has loaded
+    return () => ro.disconnect();
+  }, [text, max, min]);
+
+  return (
+    <span ref={ref} className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
+      {text}
+    </span>
   );
 }
