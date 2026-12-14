@@ -1,26 +1,33 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { BatteryCharging, Cable, Headphones, HardDrive, Shield, Smartphone, Wrench, Zap } from "lucide-react";
+import { BatteryCharging, Cable, Headphones, HardDrive, Shield, Box, Smartphone, Zap } from "lucide-react";
 
 export interface DemoProduct {
   id: string;
   name: string;
-  sku: string;
-  price: number; // LKR
-  stock: number | null; // null = service
+  brand: string;
+  price: number; // LKR, retail
+  wholesale: number | null; // LKR, paid by wholesale customers
+  stock: number;
   icon: LucideIcon;
 }
 
+/** Same rule as the app: a product is "low" at 5 or fewer. */
+export const LOW_STOCK = 5;
+
 export const DEMO_PRODUCTS: DemoProduct[] = [
-  { id: "p1", name: "USB-C cable 1m", sku: "ACC-0112", price: 1250, stock: 34, icon: Cable },
-  { id: "p2", name: "Tempered glass", sku: "ACC-0207", price: 950, stock: 6, icon: Shield },
-  { id: "p3", name: "20W fast charger", sku: "CHG-0020", price: 3900, stock: 18, icon: Zap },
-  { id: "p4", name: "Wireless earbuds", sku: "AUD-0310", price: 7500, stock: 3, icon: Headphones },
-  { id: "p5", name: "Redmi Note 13", sku: "PHN-1301", price: 64900, stock: 0, icon: Smartphone },
-  { id: "p6", name: "Screen fitting", sku: "SRV-0001", price: 2500, stock: null, icon: Wrench },
-  { id: "p7", name: "Power bank 10k", sku: "PWR-0100", price: 6200, stock: 9, icon: BatteryCharging },
-  { id: "p8", name: "Memory card 64GB", sku: "MEM-0064", price: 3400, stock: 15, icon: HardDrive },
+  { id: "p1", name: "USB-C cable 1m", brand: "Anker", price: 1250, wholesale: 980, stock: 34, icon: Cable },
+  { id: "p2", name: "Tempered glass", brand: "Generic", price: 950, wholesale: 600, stock: 5, icon: Shield },
+  { id: "p3", name: "20W fast charger", brand: "Samsung", price: 3900, wholesale: 3300, stock: 18, icon: Zap },
+  { id: "p4", name: "Wireless earbuds", brand: "JBL", price: 7500, wholesale: 6400, stock: 3, icon: Headphones },
+  { id: "p5", name: "Redmi Note 13", brand: "Xiaomi", price: 64900, wholesale: 61500, stock: 0, icon: Smartphone },
+  { id: "p6", name: "Silicone case", brand: "Spigen", price: 1800, wholesale: 1350, stock: 22, icon: Box },
+  { id: "p7", name: "Power bank 10k", brand: "Xiaomi", price: 6200, wholesale: 5400, stock: 9, icon: BatteryCharging },
+  { id: "p8", name: "Memory card 64GB", brand: "SanDisk", price: 3400, wholesale: null, stock: 15, icon: HardDrive },
 ];
+
+export const DEMO_WHOLESALE_CUSTOMER = { name: "Kamal Mobile (wholesale)", wholesale: true };
+export type DemoCustomer = typeof DEMO_WHOLESALE_CUSTOMER | null;
 
 export function formatLkr(n: number) {
   return "LKR " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -33,18 +40,21 @@ export function useDemoSale() {
   const [saleNo, setSaleNo] = useState(1042);
   const [today, setToday] = useState(48650);
   const [todaySales, setTodaySales] = useState(23);
-  const [stock, setStock] = useState<Record<string, number | null>>(() =>
+  const [customer, setCustomer] = useState<DemoCustomer>(null);
+  const [stock, setStock] = useState<Record<string, number>>(() =>
     Object.fromEntries(DEMO_PRODUCTS.map((p) => [p.id, p.stock])),
   );
 
   const byId = Object.fromEntries(DEMO_PRODUCTS.map((p) => [p.id, p]));
 
+  /** What this customer pays for one unit: the wholesale price where the product has one. */
+  const unitPrice = (p: DemoProduct) => (customer?.wholesale && p.wholesale !== null ? p.wholesale : p.price);
+
   const change = (id: string, d: number) => {
     if (paid) return;
-    const s = stock[id];
     const current = cart[id] ?? 0;
     const next = current + d;
-    if (d > 0 && s !== null && next > s) return; // can't sell more than in stock
+    if (d > 0 && next > stock[id]) return; // can't sell more than in stock
     const c = { ...cart };
     let o = order;
     if (next <= 0) {
@@ -58,7 +68,11 @@ export function useDemoSale() {
     setOrder(o);
   };
 
-  const lines = order.map((id) => ({ product: byId[id], qty: cart[id], amount: byId[id].price * cart[id] }));
+  const lines = order.map((id) => {
+    const product = byId[id];
+    const unit = unitPrice(product);
+    return { product, qty: cart[id], unit, wholesale: unit !== product.price, amount: unit * cart[id] };
+  });
   const total = lines.reduce((s, l) => s + l.amount, 0);
   const itemCount = lines.reduce((s, l) => s + l.qty, 0);
 
@@ -69,10 +83,7 @@ export function useDemoSale() {
     setTodaySales((n) => n + 1);
     setStock((st) => {
       const next = { ...st };
-      lines.forEach((l) => {
-        const v = next[l.product.id];
-        if (v !== null) next[l.product.id] = v - l.qty;
-      });
+      lines.forEach((l) => (next[l.product.id] -= l.qty));
       return next;
     });
   };
@@ -81,15 +92,20 @@ export function useDemoSale() {
     setCart({});
     setOrder([]);
     setPaid(false);
+    setCustomer(null);
     setSaleNo((n) => n + 1);
   };
 
-  const lowStock = DEMO_PRODUCTS.filter((p) => stock[p.id] !== null && (stock[p.id] as number) <= 6).map((p) => ({
-    name: p.name,
-    stock: stock[p.id] as number,
-  }));
+  const toggleCustomer = () => {
+    if (!paid) setCustomer((c) => (c ? null : DEMO_WHOLESALE_CUSTOMER));
+  };
 
-  return { products: DEMO_PRODUCTS, stock, cart, lines, total, itemCount, paid, saleNo, today, todaySales, lowStock, change, charge, reset };
+  const lowStock = DEMO_PRODUCTS.filter((p) => stock[p.id] <= LOW_STOCK).map((p) => ({ name: p.name, stock: stock[p.id] }));
+
+  return {
+    products: DEMO_PRODUCTS, stock, cart, lines, total, itemCount, paid, saleNo, today, todaySales, lowStock,
+    customer, unitPrice, toggleCustomer, change, charge, reset,
+  };
 }
 
 export type DemoSale = ReturnType<typeof useDemoSale>;

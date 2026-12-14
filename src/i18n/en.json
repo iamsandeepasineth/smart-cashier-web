@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "Smart Cashier — Point of sale for Windows",
+    "description": "Smart Cashier: sales, returns, stock in batches, wholesale prices, repairs, installments and suppliers in one simple Windows app. Every counter shares the same live data. Free 7-day trial."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "si": "සිංහල",
+    "short": { "en": "EN", "si": "සිං" }
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Smart Cashier home",
+    "features": "Features",
+    "counters": "Multi-counter",
+    "repairs": "Repairs",
+    "pricing": "Pricing",
+    "download": "Download",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "titleStart": "The point of sale that runs your ",
+    "titleHighlight": "whole shop.",
+    "titleEnd": "",
+    "subtitle": "Sales, returns, stock in batches, wholesale prices, repairs, installments and suppliers in one simple Windows app. Every counter in the shop shares the same live data.",
+    "download": "Download for Windows",
+    "demo": "Book a demo on WhatsApp",
+    "trial": "Free 7-day trial",
+    "windows": "Windows 10 & 11",
+    "todayLabel": "Today at all counters",
+    "todaySales": "{count} sales · demo data",
+    "lowLabel": "Running low",
+    "out": "Out",
+    "left": "{count} left",
+    "repairsLabel": "Repair jobs",
+    "repairsValue": "4 ready",
+    "repairsNote": "for collection · demo data",
+    "caption": "This is the real Smart Cashier screen. Tap products, pick a wholesale customer and press Checkout to try it."
+  },
+  "features": {
+    "title": "Everything the shop needs, in one app.",
+    "intro": "No more separate till, stock book, GRN file, returns book, repairs notebook, installment card and supplier ledger.",
+    "items": {
+      "checkout": { "title": "Fast checkout", "text": "Search, filter by category, or scan a barcode or IMEI. Adjust quantities, take payment and print the receipt." },
+      "batches": { "title": "Stock in batches", "text": "Every delivery is its own batch with its own cost and price. Sell from the right batch and track IMEIs one by one." },
+      "wholesale": { "title": "Wholesale prices", "text": "Mark a customer as wholesale and the till charges each batch's wholesale price for them, automatically." },
+      "returns": { "title": "Returns & exchanges", "text": "Find the sale by receipt or IMEI. Good items go back on the shelf, faulty ones to faulty stock. Swap on the spot." },
+      "grns": { "title": "GRNs & suppliers", "text": "Receive stock with a GRN, pay suppliers in parts and see a running ledger of what you owe each one." },
+      "cheques": { "title": "Cheques & supplier returns", "text": "Track cheques as pending, cleared or bounced. Send faulty or extra stock back and get credit or a refund." },
+      "repairs": { "title": "Repair tickets", "text": "Log the device, the fault and the customer, use parts from stock and move the job from received to delivered." },
+      "installments": { "title": "Installments", "text": "Sell now, collect later. Set a plan, record each payment and see who still owes what." },
+      "profit": { "title": "Profit reports", "text": "Real profit after returns, at the cost of each batch. By product, brand, category, supplier, sale and repair." },
+      "staff": { "title": "Staff & permissions", "text": "Each staff member has their own login. Choose what they can do and see every change in the activity log." }
+    },
+    "sync": {
+      "title": "Multi-counter sync",
+      "text": "Every PC in the shop works from the same data, kept in a cloud database for your shop alone. Keeps working offline and catches up when the internet is back."
+    }
+  },
+  "counters": {
+    "eyebrow": "Multi-counter",
+    "title": "Many PCs. One shop. No re-typing.",
+    "text": "Add as many counters as you need. A sale at the front till drops the stock the repairs desk sees right away, and the back office gets the day's totals without anyone copying them across.",
+    "points": [
+      "One database for each shop, never mixed with another store's",
+      "Works offline, syncs when the internet is back",
+      "Each staff member signs in with their own login"
+    ],
+    "list": [
+      { "id": "Counter 1", "name": "Front till", "does": "Sales and payments" },
+      { "id": "Counter 2", "name": "Repairs desk", "does": "Jobs and status" },
+      { "id": "Counter 3", "name": "Back office", "does": "Suppliers and reports" }
+    ],
+    "addTitle": "Counter N",
+    "addText": "Add as many as you need",
+    "dbTitle": "Your shop's database",
+    "dbText": "Every counter reads and writes the same live data."
+  },
+  "repairs": {
+    "eyebrow": "Repairs desk",
+    "title": "Answer “is my phone ready?” in seconds.",
+    "text": "Every device that comes in gets a job ticket with the customer, the fault and the status. Parts come straight out of stock at their batch cost, so reports show the real profit on every repair. Anyone at any counter can look a job up, and warranty claims stay attached to it.",
+    "statusGroup": "Repair status",
+    "stages": ["Received", "Inspecting", "Waiting Approval", "Repairing", "Completed", "Delivered"],
+    "job": "Job #R-0418",
+    "desk": "Counter 2 · Repairs desk",
+    "device": "Galaxy A54 · cracked screen",
+    "customer": "Customer",
+    "customerValue": "Demo customer · 07X XXX XXXX",
+    "status": "Status",
+    "estimate": "Estimate",
+    "estimateValue": "Rs. 18,500 · parts + labour",
+    "parts": "Parts",
+    "partsValue": "Display A54 · from stock, batch GRN-0127"
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "What will Smart Cashier cost your shop?",
+    "intro": "Choose your shop size, counters, branches and extras. The estimate updates as you go.",
+    "shopSize": "Shop size",
+    "shopSizes": { "small": "Small", "medium": "Medium", "large": "Large" },
+    "counters": { "label": "Counters (PCs)", "noun": "counter" },
+    "users": { "label": "Staff logins", "noun": "staff login" },
+    "branches": { "label": "Branches", "noun": "branch", "hint": "Price is multiplied by branches" },
+    "stepperHint": "{included} included · {price} per extra",
+    "remove": "Remove a {noun}",
+    "add": "Add a {noun}",
+    "bills": "Bills per month",
+    "tiers": {
+      "upto-1000": "Up to 1,000 bills",
+      "1001-5000": "1,001–5,000 bills",
+      "5001-20000": "5,001–20,000 bills",
+      "20000-plus": "20,000+ bills"
+    },
+    "tierFee": "+{price}/mo",
+    "included": "included",
+    "addons": "Add-ons",
+    "addonItems": {
+      "advanced-inventory": { "label": "Advanced inventory", "description": "Manage and view your stock online" }
+    },
+    "comingSoon": "Coming soon",
+    "perMonthShort": "/mo",
+    "billingPeriod": "Billing period",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "twoMonthsFree": "2 months free",
+    "plan": "{plan} plan",
+    "plans": { "Starter": "Starter", "Business": "Business", "Pro": "Pro" },
+    "perMonth": "per month",
+    "perYear": "per year · {price}/mo effective",
+    "branchesSuffix": " · {count} branches",
+    "rows": {
+      "base": "Base subscription",
+      "extraCounters": "Extra counters ({count} × {price})",
+      "extraUsers": "Extra staff logins ({count} × {price})",
+      "billVolume": "Bill volume ({tier})",
+      "subtotal": "Subtotal",
+      "shopSize": "Shop size: {size} (×{factor})",
+      "perBranch": "Per branch",
+      "timesBranches": "× {count} branches",
+      "monthly": "Monthly price",
+      "fullYear": "12 months at the monthly price",
+      "saving": "Annual saving (2 months free)",
+      "annualTotal": "Annual total"
+    },
+    "disclaimerStrong": "These prices are only to give you an idea.",
+    "disclaimerText": " Contact us on WhatsApp for an exact quote for your shop.",
+    "quoteCta": "Get a quote on WhatsApp",
+    "quote": {
+      "message": "Hi, I'm interested in Smart Cashier. {details} — estimate {estimate}. Can you confirm the price?",
+      "shop": "{size} shop",
+      "pcs": { "one": "{count} PC", "other": "{count} PCs" },
+      "staff": "{count} staff",
+      "branches": { "one": "{count} branch", "other": "{count} branches" },
+      "perYear": "{price}/year",
+      "perMonth": "{price}/mo"
+    }
+  },
+  "videos": {
+    "eyebrow": "Videos",
+    "title": "See it in action."
+  },
+  "download": {
+    "title": "Open tomorrow on Smart Cashier.",
+    "text": "Install it on your counter PC today and try every feature free for 7 days. Add more counters whenever you need them.",
+    "cta": "Download for Windows",
+    "talk": "Talk to us",
+    "trial": "Free 7-day trial · No credit card",
+    "allReleases": "All releases",
+    "installer": "Windows installer (.exe)"
+  },
+  "footer": {
+    "nav": "Footer",
+    "tagline": "Point of sale for Sri Lankan shops.",
+    "copyright": "© {year} Smart Cashier · Made in Sri Lanka",
+    "whatsapp": "WhatsApp"
+  },
+  "whatsapp": {
+    "fab": "Chat with us on WhatsApp",
+    "demoMessage": "Hi, I'd like a demo of Smart Cashier."
+  }
+}

@@ -1,56 +1,85 @@
-import { useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Info } from "lucide-react";
 import { PRICING, PRICING_DEFAULTS } from "../config/pricing";
 import { calculatePrice, formatRs, type PriceInput, type PriceResult } from "../lib/pricing";
 import { useCountUp } from "../lib/motion";
 import { hasWhatsApp, whatsappLink } from "../lib/whatsapp";
+import { useI18n } from "../i18n";
 import { ArrowIcon, Eyebrow, H2, Reveal, WhatsAppIcon, section } from "./ui";
 
 type Row = { label: string; amount: string; strong?: boolean; good?: boolean };
+type I18n = ReturnType<typeof useI18n>;
 
-function breakdown(r: PriceResult): Row[] {
+/** Text for an id from the language file, or the English label in the pricing config if it has none. */
+function pick(map: Record<string, string>, id: string, fallback: string) {
+  return map[id] ?? fallback;
+}
+
+function names({ m }: I18n, r: PriceResult) {
+  const P = m.pricing;
+  return {
+    shop: pick(P.shopSizes, r.shop.id, r.shop.label),
+    tier: pick(P.tiers, r.tier.id, r.tier.label),
+    addons: r.addons.map((a) => ({ ...a, label: (P.addonItems as Record<string, { label: string }>)[a.id]?.label ?? a.label })),
+    plan: pick(P.plans, r.plan, r.plan),
+  };
+}
+
+function breakdown(i: I18n, r: PriceResult): Row[] {
+  const { t } = i;
   const C = PRICING;
-  const rows: Row[] = [{ label: "Base subscription", amount: formatRs(r.base) }];
-  if (r.extraCounters) rows.push({ label: `Extra counters (${r.extraCounters} × ${formatRs(C.counters.perExtra)})`, amount: formatRs(r.counterFee) });
-  if (r.extraUsers) rows.push({ label: `Extra staff logins (${r.extraUsers} × ${formatRs(C.users.perExtra)})`, amount: formatRs(r.userFee) });
-  if (r.tier.fee) rows.push({ label: `Bill volume (${r.tier.label})`, amount: formatRs(r.tier.fee) });
-  r.addons.forEach((a) => rows.push({ label: a.label, amount: formatRs(a.price) }));
-  rows.push({ label: "Subtotal", amount: formatRs(r.subtotal), strong: true });
+  const n = names(i, r);
+  const rows: Row[] = [{ label: t("pricing.rows.base"), amount: formatRs(r.base) }];
+  if (r.extraCounters) rows.push({ label: t("pricing.rows.extraCounters", { count: r.extraCounters, price: formatRs(C.counters.perExtra) }), amount: formatRs(r.counterFee) });
+  if (r.extraUsers) rows.push({ label: t("pricing.rows.extraUsers", { count: r.extraUsers, price: formatRs(C.users.perExtra) }), amount: formatRs(r.userFee) });
+  if (r.tier.fee) rows.push({ label: t("pricing.rows.billVolume", { tier: n.tier }), amount: formatRs(r.tier.fee) });
+  n.addons.forEach((a) => rows.push({ label: a.label, amount: formatRs(a.price) }));
+  rows.push({ label: t("pricing.rows.subtotal"), amount: formatRs(r.subtotal), strong: true });
   if (r.factorAdjustment)
-    rows.push({ label: `Shop type: ${r.shop.label} (×${r.shop.factor.toFixed(1)})`, amount: (r.factorAdjustment > 0 ? "+" : "") + formatRs(r.factorAdjustment) });
+    rows.push({ label: t("pricing.rows.shopSize", { size: n.shop, factor: r.shop.factor.toFixed(1) }), amount: (r.factorAdjustment > 0 ? "+" : "") + formatRs(r.factorAdjustment) });
   if (r.branches > 1) {
-    rows.push({ label: "Per branch", amount: formatRs(r.perBranch), strong: true });
-    rows.push({ label: `× ${r.branches} branches`, amount: formatRs(r.monthly) });
+    rows.push({ label: t("pricing.rows.perBranch"), amount: formatRs(r.perBranch), strong: true });
+    rows.push({ label: t("pricing.rows.timesBranches", { count: r.branches }), amount: formatRs(r.monthly) });
   }
-  rows.push({ label: "Monthly price", amount: formatRs(r.monthly), strong: true });
+  rows.push({ label: t("pricing.rows.monthly"), amount: formatRs(r.monthly), strong: true });
   if (r.billing === "annual") {
-    rows.push({ label: "12 months at the monthly price", amount: formatRs(r.fullYear) });
-    rows.push({ label: "Annual saving (2 months free)", amount: formatRs(-r.annualSaving), good: true });
-    rows.push({ label: "Annual total", amount: formatRs(r.annualTotal), strong: true });
+    rows.push({ label: t("pricing.rows.fullYear"), amount: formatRs(r.fullYear) });
+    rows.push({ label: t("pricing.rows.saving"), amount: formatRs(-r.annualSaving), good: true });
+    rows.push({ label: t("pricing.rows.annualTotal"), amount: formatRs(r.annualTotal), strong: true });
   }
   return rows;
 }
 
-function quoteMessage(r: PriceResult) {
+/** The WhatsApp message, in the visitor's language. */
+function quoteMessage(i: I18n, r: PriceResult) {
+  const { t, m, plural } = i;
+  const Q = m.pricing.quote;
+  const n = names(i, r);
   const parts = [
-    r.shop.label,
-    `${r.counters} ${r.counters === 1 ? "PC" : "PCs"}`,
-    `${r.users} staff`,
-    `${r.branches} ${r.branches === 1 ? "branch" : "branches"}`,
-    r.tier.label,
-    ...r.addons.map((a) => a.label),
-    r.billing === "annual" ? "Annual" : "Monthly",
+    t("pricing.quote.shop", { size: n.shop }),
+    plural(Q.pcs, r.counters),
+    t("pricing.quote.staff", { count: r.users }),
+    plural(Q.branches, r.branches),
+    n.tier,
+    ...n.addons.map((a) => a.label),
+    r.billing === "annual" ? t("pricing.annual") : t("pricing.monthly"),
   ];
-  const est = r.billing === "annual" ? `${formatRs(r.annualTotal)}/year` : `${formatRs(r.monthly)}/mo`;
-  return `Hi, I'm interested in Smart Cashier. ${parts.join(" · ")} — estimate ${est}. Can you confirm the price?`;
+  const estimate =
+    r.billing === "annual"
+      ? t("pricing.quote.perYear", { price: formatRs(r.annualTotal) })
+      : t("pricing.quote.perMonth", { price: formatRs(r.monthly) });
+  return t("pricing.quote.message", { details: parts.join(" · "), estimate });
 }
 
 export function Pricing() {
+  const i18n = useI18n();
+  const { t, m } = i18n;
   const [q, setQ] = useState<PriceInput>({ ...PRICING_DEFAULTS, addons: [...PRICING_DEFAULTS.addons] });
   const set = (patch: Partial<PriceInput>) => setQ((prev) => ({ ...prev, ...patch }));
   const r = calculatePrice(q, PRICING);
   const shown = useCountUp(r.total);
   const C = PRICING;
+  const n = names(i18n, r);
 
   const toggleAddon = (id: string) =>
     set({ addons: q.addons.includes(id) ? q.addons.filter((x) => x !== id) : [...q.addons, id] });
@@ -58,16 +87,16 @@ export function Pricing() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className={`${section} pt-24 sm:pt-32`}>
       <Reveal className="text-center">
-        <Eyebrow center>Pricing</Eyebrow>
-        <H2 id="pricing-title" className="mx-auto max-w-[760px]">What will Smart Cashier cost your shop?</H2>
-        <p className="mx-auto mb-12 mt-3 max-w-[560px] text-muted">Choose your shop type, counters, branches and extras. The estimate updates as you go.</p>
+        <Eyebrow center>{t("pricing.eyebrow")}</Eyebrow>
+        <H2 id="pricing-title" className="mx-auto max-w-[760px]">{t("pricing.title")}</H2>
+        <p className="mx-auto mb-12 mt-3 max-w-[560px] text-muted">{t("pricing.intro")}</p>
       </Reveal>
 
-      <div className="flex flex-wrap items-start gap-5">
+      <div className="flex flex-wrap items-stretch gap-5">
         {/* Inputs */}
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-9 rounded-3xl border border-line-2 p-[clamp(18px,3.5vw,36px)]">
           <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="mb-3.5 p-0 text-[17px] font-semibold">Shop type</legend>
+            <legend className="mb-3.5 p-0 text-[17px] font-semibold">{t("pricing.shopSize")}</legend>
             <div className="flex flex-wrap gap-2">
               {C.shopTypes.map((s) => {
                 const on = s.id === r.shop.id;
@@ -79,7 +108,7 @@ export function Pricing() {
                     }`}
                   >
                     <input className="sr-only" type="radio" name="shop-type" value={s.id} checked={on} onChange={() => set({ shopType: s.id })} />
-                    {s.label}
+                    {pick(m.pricing.shopSizes, s.id, s.label)}
                   </label>
                 );
               })}
@@ -88,36 +117,36 @@ export function Pricing() {
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-4">
             <Stepper
-              label="Counters (PCs)"
-              hint={`${C.counters.included} included · ${formatRs(C.counters.perExtra)} per extra`}
+              label={t("pricing.counters.label")}
+              hint={t("pricing.stepperHint", { included: C.counters.included, price: formatRs(C.counters.perExtra) })}
               value={r.counters}
               min={C.counters.min}
               max={C.counters.max}
               onChange={(v) => set({ counters: v })}
-              noun="counter"
+              noun={t("pricing.counters.noun")}
             />
             <Stepper
-              label="Staff logins"
-              hint={`${C.users.included} included · ${formatRs(C.users.perExtra)} per extra`}
+              label={t("pricing.users.label")}
+              hint={t("pricing.stepperHint", { included: C.users.included, price: formatRs(C.users.perExtra) })}
               value={r.users}
               min={C.users.min}
               max={C.users.max}
               onChange={(v) => set({ users: v })}
-              noun="staff login"
+              noun={t("pricing.users.noun")}
             />
             <Stepper
-              label="Branches"
-              hint="Price is multiplied by branches"
+              label={t("pricing.branches.label")}
+              hint={t("pricing.branches.hint")}
               value={r.branches}
               min={C.branches.min}
               max={C.branches.max}
               onChange={(v) => set({ branches: v })}
-              noun="branch"
+              noun={t("pricing.branches.noun")}
             />
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <label htmlFor="bill-volume" className="text-[17px] font-semibold">Bills per month</label>
+            <label htmlFor="bill-volume" className="text-[17px] font-semibold">{t("pricing.bills")}</label>
             <select
               id="bill-volume"
               value={r.tier.id}
@@ -126,17 +155,18 @@ export function Pricing() {
             >
               {C.volumeTiers.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.label} — {v.fee ? `+${formatRs(v.fee)}/mo` : "included"}
+                  {pick(m.pricing.tiers, v.id, v.label)} — {v.fee ? t("pricing.tierFee", { price: formatRs(v.fee) }) : t("pricing.included")}
                 </option>
               ))}
             </select>
           </div>
 
           <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="mb-3.5 p-0 text-[17px] font-semibold">Add-ons</legend>
+            <legend className="mb-3.5 p-0 text-[17px] font-semibold">{t("pricing.addons")}</legend>
             <div className="grid gap-2.5">
               {C.addons.map((a) => {
                 const on = q.addons.includes(a.id);
+                const text = (m.pricing.addonItems as Record<string, { label: string; description: string }>)[a.id] ?? a;
                 return (
                   <label
                     key={a.id}
@@ -147,14 +177,14 @@ export function Pricing() {
                     <input type="checkbox" checked={on} onChange={() => toggleAddon(a.id)} className="m-0 h-5 w-5 flex-none accent-ink" />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="flex flex-wrap items-center gap-2 font-medium">
-                        {a.label}
+                        {text.label}
                         {a.comingSoon && (
-                          <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-ink">Coming soon</span>
+                          <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-ink">{t("pricing.comingSoon")}</span>
                         )}
                       </span>
-                      <span className="text-[14px] text-muted">{a.description}</span>
+                      <span className="text-[14px] text-muted">{text.description}</span>
                     </span>
-                    <span className="shrink-0 text-[15px] font-semibold tabular-nums">+{formatRs(a.price)}/mo</span>
+                    <span className="shrink-0 text-[15px] font-semibold tabular-nums">+{formatRs(a.price)}{t("pricing.perMonthShort")}</span>
                   </label>
                 );
               })}
@@ -163,9 +193,9 @@ export function Pricing() {
         </div>
 
         {/* Summary */}
-        <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5 rounded-3xl bg-ink p-[clamp(20px,3.5vw,32px)] text-white lg:sticky lg:top-24">
+        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-3xl bg-ink p-[clamp(20px,3.5vw,32px)] text-white">
           <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="sr-only">Billing period</legend>
+            <legend className="sr-only">{t("pricing.billingPeriod")}</legend>
             <div className="grid grid-cols-2 gap-1 rounded-full bg-ink-2 p-1">
               {(["monthly", "annual"] as const).map((b) => {
                 const on = r.billing === b;
@@ -177,8 +207,8 @@ export function Pricing() {
                     }`}
                   >
                     <input className="sr-only" type="radio" name="billing" value={b} checked={on} onChange={() => set({ billing: b })} />
-                    {b === "monthly" ? "Monthly" : "Annual"}
-                    {b === "annual" && <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink">2 months free</span>}
+                    {b === "monthly" ? t("pricing.monthly") : t("pricing.annual")}
+                    {b === "annual" && <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink">{t("pricing.twoMonthsFree")}</span>}
                   </label>
                 );
               })}
@@ -186,20 +216,20 @@ export function Pricing() {
           </fieldset>
 
           <div className="flex flex-col gap-1.5">
-            <span className="self-start rounded-full bg-accent px-3 py-1 text-[13px] font-bold uppercase tracking-[0.04em] text-ink">{r.plan} plan</span>
+            <span className="self-start rounded-full bg-accent px-3 py-1 text-[13px] font-bold uppercase tracking-[0.04em] text-ink">{t("pricing.plan", { plan: n.plan })}</span>
             <div aria-live="polite" className="mt-2 flex flex-col gap-0.5">
               <span className="font-display text-[clamp(42px,5vw,60px)] font-bold leading-none tracking-[-0.035em] tabular-nums">
                 {formatRs(shown)}
               </span>
               <span className="text-[15px] text-on-dark">
-                {r.billing === "annual" ? `per year · ${formatRs(r.effectiveMonthly)}/mo effective` : "per month"}
-                {r.branches > 1 ? ` · ${r.branches} branches` : ""}
+                {r.billing === "annual" ? t("pricing.perYear", { price: formatRs(r.effectiveMonthly) }) : t("pricing.perMonth")}
+                {r.branches > 1 ? t("pricing.branchesSuffix", { count: r.branches }) : ""}
               </span>
             </div>
           </div>
 
           <dl className="m-0 flex flex-col border-t border-ink-line">
-            {breakdown(r).map((b, i) => (
+            {breakdown(i18n, r).map((b, i) => (
               <div key={i} className="flex justify-between gap-4 border-b border-ink-line py-2.5 text-[14px]">
                 <dt className={b.strong ? "font-semibold text-white" : "text-on-dark"}>{b.label}</dt>
                 <dd className={`m-0 whitespace-nowrap tabular-nums ${b.good ? "text-good-on-dark" : "text-white"} ${b.strong ? "font-semibold" : ""}`}>{b.amount}</dd>
@@ -207,23 +237,23 @@ export function Pricing() {
             ))}
           </dl>
 
-          <div className="flex gap-3 rounded-2xl bg-ink-2 p-4 text-[14px] leading-snug text-on-dark">
+          <div className="mt-auto flex gap-3 rounded-2xl bg-ink-2 p-4 text-[14px] leading-snug text-on-dark">
             <Info size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
             <p className="m-0">
-              <strong className="font-semibold text-white">These prices are only to give you an idea.</strong> Contact us on WhatsApp for an exact quote for your shop.
+              <strong className="font-semibold text-white">{t("pricing.disclaimerStrong")}</strong>{t("pricing.disclaimerText")}
             </p>
           </div>
 
           {hasWhatsApp && (
             <a
-              href={whatsappLink(quoteMessage(r))}
+              href={whatsappLink(quoteMessage(i18n, r))}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-white font-semibold text-ink no-underline transition-colors hover:bg-soft"
+              className="inline-flex h-14 min-w-0 items-center justify-center gap-2 rounded-full bg-white px-4 font-semibold text-ink no-underline transition-colors hover:bg-soft"
             >
-              <span className="text-whatsapp"><WhatsAppIcon /></span>
-              Get a quote on WhatsApp
-              <ArrowIcon />
+              <span className="shrink-0 text-whatsapp"><WhatsAppIcon /></span>
+              <FitText text={t("pricing.quoteCta")} />
+              <span className="hidden shrink-0 sm:inline-flex"><ArrowIcon /></span>
             </a>
           )}
         </div>
@@ -234,7 +264,8 @@ export function Pricing() {
 
 function Stepper(props: { label: string; hint: string; value: number; min: number; max: number; onChange: (v: number) => void; noun: string }) {
   const { label, hint, value, min, max, onChange, noun } = props;
-  const id = label.toLowerCase().replace(/\W+/g, "-");
+  const { t } = useI18n();
+  const id = useId();
   const btn = "grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-[20px] text-ink hover:bg-soft disabled:cursor-not-allowed disabled:opacity-35";
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-3.5 rounded-[18px] bg-soft p-5">
@@ -243,10 +274,44 @@ function Stepper(props: { label: string; hint: string; value: number; min: numbe
         <span className="text-[14px] text-muted">{hint}</span>
       </div>
       <div className="flex items-center justify-between rounded-full bg-white p-1">
-        <button type="button" className={btn} disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={`Remove a ${noun}`}>−</button>
+        <button type="button" className={btn} disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={t("pricing.remove", { noun })}>−</button>
         <output aria-live="polite" aria-label={label} className="font-display text-[22px] font-bold tabular-nums">{value}</output>
-        <button type="button" className={btn} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`Add a ${noun}`}>+</button>
+        <button type="button" className={btn} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={t("pricing.add", { noun })}>+</button>
       </div>
     </div>
+  );
+}
+
+/**
+ * One line of text that shrinks its font (16px down to 11px) until it fits the space
+ * it is given. Used where a longer translation would otherwise wrap or spill out.
+ */
+function FitText({ text, max = 16, min = 11 }: { text: string; max?: number; min?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!el || !box) return;
+    const fit = () => {
+      let size = max;
+      el.style.fontSize = `${size}px`;
+      while (el.scrollWidth > el.clientWidth && size > min) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    // The parent's width is set by the layout, not by this text, so watching it cannot loop.
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit); // re-measure once the Sinhala web font has loaded
+    return () => ro.disconnect();
+  }, [text, max, min]);
+
+  return (
+    <span ref={ref} className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
+      {text}
+    </span>
   );
 }

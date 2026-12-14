@@ -1,35 +1,74 @@
 import { Mail, Phone } from "lucide-react";
 import { ENV } from "../config/env";
-import { DEMO_MESSAGE, hasWhatsApp, whatsappLink } from "../lib/whatsapp";
+import { hasWhatsApp, whatsappLink } from "../lib/whatsapp";
+import { useI18n, type TextKey } from "../i18n";
 import { WhatsAppIcon, Wordmark } from "./ui";
 
+const LINKS: { href: string; label: TextKey }[] = [
+  { href: "#features", label: "nav.features" },
+  { href: "#counters", label: "nav.counters" },
+  { href: "#repairs", label: "nav.repairs" },
+  { href: "#pricing", label: "nav.pricing" },
+  { href: "#download", label: "nav.download" },
+];
+
 export function Footer() {
+  const { t } = useI18n();
   const tel = ENV.phone.replace(/[^\d+]/g, "");
-  const link = "inline-flex items-center gap-2 text-muted no-underline hover:text-ink";
+  // Phones/tablets: full-width tappable pills. Desktop: plain inline links.
+  const contact =
+    "inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-line-3 bg-white px-4 text-ink no-underline transition-colors hover:border-ink " +
+    "lg:min-h-0 lg:justify-start lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:text-muted lg:hover:text-ink";
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-4 px-4 py-7 text-[14px] text-muted sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <Wordmark className="text-[19px]" />
-          <span>© {new Date().getFullYear()} Smart Cashier · Made in Sri Lanka</span>
+    <footer className="border-t border-line bg-soft/60 lg:bg-transparent">
+      <div className="mx-auto grid max-w-[1240px] gap-8 px-5 pb-28 pt-10 text-[14px] text-muted sm:px-8 sm:pb-28 md:grid-cols-2 md:gap-x-10 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:py-7">
+        {/* Brand */}
+        <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left lg:flex-row lg:items-center lg:gap-2.5">
+          <a href="#top" aria-label={t("nav.home")} className="no-underline">
+            <Wordmark className="text-[24px] lg:text-[19px]" />
+          </a>
+          <span className="lg:hidden">{t("footer.tagline")}</span>
+          <span className="hidden lg:inline">{t("footer.copyright", { year })}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+
+        {/* Page links (phones and tablets) */}
+        <nav aria-label={t("footer.nav")} className="md:justify-self-end lg:hidden">
+          <ul className="m-0 flex list-none flex-wrap justify-center gap-x-5 gap-y-2 p-0 md:justify-end">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="inline-flex min-h-11 items-center font-medium text-body no-underline hover:text-ink">
+                  {t(l.label)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Contact */}
+        <div className="grid gap-2.5 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:col-span-2 lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-3">
           {hasWhatsApp && (
-            <a href={whatsappLink(DEMO_MESSAGE)} target="_blank" rel="noopener" className={link}>
-              <WhatsAppIcon size={16} /> WhatsApp
+            <a href={whatsappLink(t("whatsapp.demoMessage"))} target="_blank" rel="noopener" className={contact}>
+              <span className="text-whatsapp lg:text-inherit"><WhatsAppIcon size={16} /></span> {t("footer.whatsapp")}
             </a>
           )}
           {ENV.phone && (
-            <a href={`tel:${tel}`} className={link}>
-              <Phone size={15} /> {ENV.phone}
+            <a href={`tel:${tel}`} className={contact}>
+              <Phone size={15} className="shrink-0" /> <span className="truncate">{ENV.phone}</span>
             </a>
           )}
           {ENV.email && (
-            <a href={`mailto:${ENV.email}`} className={link}>
-              <Mail size={15} /> {ENV.email}
+            <a href={`mailto:${ENV.email}`} className={contact}>
+              <Mail size={15} className="shrink-0" /> <span className="truncate">{ENV.email}</span>
             </a>
           )}
         </div>
+
+        {/* Copyright (phones and tablets) */}
+        <p className="m-0 border-t border-line pt-6 text-center text-[13px] md:col-span-2 lg:hidden">
+          {t("footer.copyright", { year })}
+        </p>
       </div>
     </footer>
   );
