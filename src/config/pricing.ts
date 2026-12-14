@@ -16,18 +16,18 @@ export const PRICING: PricingConfig = {
   counters: { included: 1, perExtra: 750, min: 1, max: 50 },
   users: { included: 3, perExtra: 300, min: 1, max: 200 },
   branches: { min: 1, max: 20 },
+  // Scale of the shop
   shopTypes: [
-    { id: "kiosk", label: "Kiosk / Small shop", factor: 0.8 },
-    { id: "retail", label: "Retail / Grocery", factor: 1.0 },
-    { id: "pharmacy", label: "Pharmacy", factor: 1.2 },
-    { id: "restaurant", label: "Restaurant / Café", factor: 1.3 },
-    { id: "hardware", label: "Hardware", factor: 1.1 },
+    { id: "small", label: "Small", factor: 0.8 },
+    { id: "medium", label: "Medium", factor: 1.0 },
+    { id: "large", label: "Large", factor: 1.3 },
   ],
   volumeTiers: [
-    { id: "upto-1000", label: "Up to 1,000 bills", fee: 0 },
-    { id: "1001-5000", label: "1,001–5,000 bills", fee: 500 },
-    { id: "5001-20000", label: "5,001–20,000 bills", fee: 1500 },
-    { id: "20000-plus", label: "20,000+ bills", fee: 3500 },
+    // Rs. 1,000 for the first tier, then Rs. 500 more for each tier above it.
+    { id: "upto-1000", label: "Up to 1,000 bills", fee: 1000 },
+    { id: "1001-5000", label: "1,001–5,000 bills", fee: 1500 },
+    { id: "5001-20000", label: "5,001–20,000 bills", fee: 2000 },
+    { id: "20000-plus", label: "20,000+ bills", fee: 2500 },
   ],
   addons: [
     {
@@ -47,7 +47,7 @@ export const PRICING: PricingConfig = {
 };
 
 export const PRICING_DEFAULTS = {
-  shopType: "retail",
+  shopType: "medium",
   counters: 1,
   users: 2,
   branches: 1,
