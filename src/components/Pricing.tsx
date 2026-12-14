@@ -249,11 +249,11 @@ export function Pricing() {
               href={whatsappLink(quoteMessage(i18n, r))}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-white font-semibold text-ink no-underline transition-colors hover:bg-soft"
+              className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-[clamp(13px,3.9vw,16px)] font-semibold text-ink no-underline transition-colors hover:bg-soft"
             >
               <span className="text-whatsapp"><WhatsAppIcon /></span>
               {t("pricing.quoteCta")}
-              <ArrowIcon />
+              <span className="hidden sm:inline-flex"><ArrowIcon /></span>
             </a>
           )}
         </div>
