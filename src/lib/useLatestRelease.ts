@@ -80,8 +80,9 @@ export function useLatestRelease(): ReleaseInfo {
   return info;
 }
 
-export function releaseLine(info: ReleaseInfo) {
-  return [info.version, "Windows installer (.exe)", info.sizeMb ? `${info.sizeMb} MB` : null]
+/** e.g. "v2.1.0 · Windows installer (.exe) · 98 MB". `installer` is the translated middle part. */
+export function releaseLine(info: ReleaseInfo, installer: string) {
+  return [info.version, installer, info.sizeMb ? `${info.sizeMb} MB` : null]
     .filter(Boolean)
     .join(" · ");
 }

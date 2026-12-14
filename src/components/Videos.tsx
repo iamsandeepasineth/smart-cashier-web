@@ -1,4 +1,5 @@
 import { DEMO_VIDEOS } from "../config/videos";
+import { useI18n } from "../i18n";
 import { Eyebrow, H2, Reveal, section } from "./ui";
 
 function youTubeId(url: string): string | null {
@@ -13,14 +14,15 @@ function youTubeId(url: string): string | null {
 }
 
 export function Videos() {
+  const { t } = useI18n();
   const videos = DEMO_VIDEOS.map((v) => ({ ...v, id: youTubeId(v.url) })).filter((v) => v.id);
   if (videos.length === 0) return null;
 
   return (
     <section id="videos" className={`${section} pt-24 sm:pt-32`}>
       <Reveal className="mb-10 text-center">
-        <Eyebrow center>Videos</Eyebrow>
-        <H2>See it in action.</H2>
+        <Eyebrow center>{t("videos.eyebrow")}</Eyebrow>
+        <H2>{t("videos.title")}</H2>
       </Reveal>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
         {videos.map((v) => (
