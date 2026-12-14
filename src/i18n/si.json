@@ -1,7 +1,8 @@
+
 {
   "meta": {
     "title": "Smart Cashier — Windows සඳහා POS පද්ධතිය",
-    "description": "Smart Cashier සමඟ ඔබේ වෙළඳසැලේ සියලුම වැඩ එකම තැනකින් පහසුවෙන් කරගන්න. Sales, Returns, Stock Batches, Wholesale Prices, Repairs, Installments සහ Suppliers කළමනාකරණය කරන්න. සියලුම Counter එකිනෙක සම්බන්ධයි. දින 7ක් නොමිලේ අත්හදා බලන්න."
+    "description": "Smart Cashier සමඟ ඔබේ කඩේ වැඩ ඔක්කොම එකම තැනකින් පහසුවෙන් කරගන්න. Sales, Returns, Stock Batches, Wholesale Prices, Repairs, Installments සහ Suppliers කළමනාකරණය කරන්න. කඩේ සියලුම Counter එකම දත්ත භාවිතා කරයි. දවස් 7ක් නොමිලේ අත්හදා බලන්න."
   },
   "language": {
     "label": "භාෂාව",
@@ -17,88 +18,88 @@
     "home": "Smart Cashier මුල් පිටුව",
     "features": "විශේෂාංග",
     "counters": "Multi-counter පහසුකම",
-    "repairs": "Repair කළමනාකරණය",
+    "repairs": "Repair වැඩ",
     "pricing": "මිල ගණන්",
     "download": "Download",
     "openMenu": "මෙනුව විවෘත කරන්න",
     "closeMenu": "මෙනුව වසන්න"
   },
   "hero": {
-    "titleStart": "ඔබේ මුළු වෙළඳසැලම කළමනාකරණය කරන ",
-    "titleHighlight": "එකම POS පද්ධතිය.",
+    "titleStart": "ඔබේ මුළු කඩේම වැඩ ටික පහසුවෙන් කරගන්න පුළුවන් ",
+    "titleHighlight": "එකම POS එකකින්.",
     "titleEnd": "",
-    "subtitle": "Sales, Returns, Stock Batches, Wholesale Prices, Repairs, Installments සහ Suppliers ඇතුළු වෙළඳසැලේ සියලුම වැඩ එකම සරල Windows App එකකින් කරගන්න. වෙළඳසැලේ සියලුම Counter එකිනෙක සම්බන්ධ වී එකම දත්ත භාවිතා කරයි.",
+    "subtitle": "Sales, Returns, Stock Batches, Wholesale Prices, Repairs, Installments සහ Supplier ගනුදෙනු ඇතුළු කඩේ වැඩ ඔක්කොම එකම සරල Windows App එකකින් කරගන්න. කඩේ සියලුම Counter එකම දත්ත භාවිතා කරමින් එකට වැඩ කරනවා.",
     "download": "Windows සඳහා Download කරන්න",
     "demo": "WhatsApp හරහා Demo එකක් වෙන්කරගන්න",
-    "trial": "දින 7ක් නොමිලේ භාවිතා කරන්න",
+    "trial": "දවස් 7ක් නොමිලේ අත්හදා බලන්න",
     "windows": "Windows 10 සහ 11 සඳහා",
     "todayLabel": "අද සියලුම Counter වල",
     "todaySales": "Sales {count}ක් · Demo දත්ත",
-    "lowLabel": "අඩුවෙමින් පවතින Stock",
+    "lowLabel": "Stock අඩුවෙමින් පවතින භාණ්ඩ",
     "out": "අවසන්",
     "left": "ඉතිරිව ඇත්තේ {count}යි",
     "repairsLabel": "Repair වැඩ",
     "repairsValue": "වැඩ 4ක් සූදානම්",
-    "repairsNote": "භාරගැනීමට සූදානම් · Demo දත්ත",
-    "caption": "මේ ඔබට Smart Cashier එකේ සැබෑ Screen එකයි. Products තෝරන්න, Wholesale Customer කෙනෙක් තෝරන්න, Checkout කරන්න. ඔබටම අත්හදා බලන්න පුළුවන්."
+    "repairsNote": "Customer ට භාරදීමට සූදානම් · Demo දත්ත",
+    "caption": "මේ Smart Cashier එකේ සැබෑ Screen එකක්. Products තෝරන්න, Wholesale Customer කෙනෙක් තෝරන්න, Checkout කරන්න. ඔබටම මේ Screen එකේ වැඩ කරලා බලන්න පුළුවන්."
   },
   "features": {
-    "title": "වෙළඳසැලට අවශ්‍ය හැමදේම එකම App එකකින්.",
-    "intro": "Sales සඳහා වෙනම පද්ධතියක්, Stock සඳහා පොතක්, GRN සඳහා File එකක්, Returns සඳහා පොතක්, Repairs සඳහා Notebook එකක්, Installments සඳහා කාඩ්පත් සහ Suppliers සඳහා වෙනම ගිණුම් තබාගන්න තවදුරටත් අවශ්‍ය නැහැ.",
+    "title": "කඩේ වැඩ ටික ඔක්කොම එකම තැනකින් කරගන්න.",
+    "intro": "Sales වලට වෙනම, Stock වලට වෙනම, Repairs වලට වෙනම පොත් තියාගෙන මහන්සි වෙන්න ඕනෙ නැහැ. මේ හැමදේම Smart Cashier එකෙන් කරගන්න පුළුවන්.",
     "items": {
       "checkout": {
-        "title": "ඉක්මන් Checkout",
-        "text": "Product එක නමින් Search කරන්න, Category අනුව තෝරන්න, නැත්නම් Barcode හෝ IMEI Scan කරන්න. අවශ්‍ය Quantity එක සකස් කර Payment ලබාගෙන Receipt එක Print කරන්න."
+        "title": "ඉක්මනින් Bill හදන්න",
+        "text": "Product එකේ නම Search කරන්න, Category එකෙන් තෝරන්න, නැත්නම් Barcode හෝ IMEI Scan කරන්න. විකුණන ප්‍රමාණය ඇතුළත් කරලා Payment එක ලබාගෙන Receipt එක Print කරන්න."
       },
       "batches": {
-        "title": "Stock Batches අනුව කළමනාකරණය",
-        "text": "ලැබෙන හැම Stock Delivery එකක්ම වෙනම Batch එකක් ලෙස සටහන් වෙනවා. ඒ ඒ Batch එකේ Cost සහ Selling Price වෙන වෙනම කළමනාකරණය කරන්න. නිවැරදි Batch එකෙන් භාණ්ඩ විකුණන්නත් IMEI එකින් එක Track කරන්නත් පුළුවන්."
+        "title": "ලැබෙන බඩු තොග වෙන වෙනම තියාගන්න",
+        "text": "අලුතින් බඩු ගේන හැම වතාවකම ඒවා වෙනම Stock Batch එකක් විදිහට ඇතුළත් කරන්න. ඒ ඒ තොගයේ ගත් මිල සහ විකුණන මිල වෙන වෙනම තියාගන්න පුළුවන්. විකුණනකොට අදාළ තොගයෙන් බඩු අඩු වෙනවා. IMEI අංකත් වෙන වෙනම Track කරන්න පුළුවන්."
       },
       "wholesale": {
-        "title": "Wholesale මිල ගණන්",
-        "text": "Customer කෙනෙක් Wholesale Customer කෙනෙක් ලෙස සලකුණු කරන්න. එවිට ඔහුට භාණ්ඩ විකුණන විට අදාළ Batch එකේ Wholesale Price එක ස්වයංක්‍රීයව යෙදෙනවා."
+        "title": "Wholesale මිලට විකුණන්න",
+        "text": "Wholesale Customer කෙනෙක් විදිහට Customer ව ඇතුළත් කරන්න. එයාට බඩු විකුණනකොට අදාළ Stock Batch එකේ Wholesale Price එකෙන්ම මිල ඉබේම හැදෙනවා."
       },
       "returns": {
-        "title": "Returns සහ Exchanges",
-        "text": "Receipt Number එකෙන් හෝ IMEI එකෙන් කලින් කළ Sale එක සොයාගන්න. හොඳ තත්ත්වයේ භාණ්ඩ නැවත Stock එකට එකතු කරන්න. දෝෂ සහිත භාණ්ඩ Faulty Stock එකට යොමු කරන්න. භාණ්ඩ හුවමාරු කිරීමත් පහසුවෙන් කරගන්න."
+        "title": "භාණ්ඩ ආපසු ගැනීම සහ මාරු කිරීම",
+        "text": "Receipt Number එකෙන් හෝ IMEI එකෙන් කලින් විකුණපු භාණ්ඩය සොයාගන්න. හොඳ තත්ත්වයේ භාණ්ඩ නැවත විකිණීමට Stock එකට දාන්න. කැඩුණු හෝ දෝෂ සහිත භාණ්ඩ වෙනම තියාගන්න. වෙනත් භාණ්ඩයකට මාරු කරලා දීමත් පහසුවෙන් කරන්න පුළුවන්."
       },
       "grns": {
-        "title": "GRN සහ Suppliers කළමනාකරණය",
-        "text": "GRN එකක් හරහා ලැබෙන Stock සටහන් කරන්න. Suppliers වෙත ගෙවීම් කොටස් වශයෙන් සිදු කරන්න. එක් එක් Supplier වෙත ගෙවීමට ඉතිරි මුදල සහ ගනුදෙනු ඉතිහාසය පහසුවෙන් බලන්න."
+        "title": "බඩු ලැබීම් සහ Supplier ගිණුම්",
+        "text": "Supplier කෙනෙක්ගෙන් බඩු ලැබුණාම GRN එකක් හරහා ඒවා System එකට ඇතුළත් කරන්න. ගෙවිය යුතු මුදල් එකවර හෝ කොටස් වශයෙන් ගෙවන්න. එක් එක් Supplier ට තව කොච්චර මුදලක් ගෙවන්න තියෙනවද කියලා බලන්න."
       },
       "cheques": {
-        "title": "Cheques සහ Supplier Returns",
-        "text": "Cheques Pending, Cleared හෝ Bounced ලෙස Track කරන්න. දෝෂ සහිත හෝ අතිරික්ත Stock Suppliers වෙත ආපසු යවා ඒ වෙනුවට Credit එකක් හෝ Refund එකක් ලබාගැනීමත් සටහන් කරන්න."
+        "title": "Cheques සහ Supplier වෙත බඩු ආපසු යැවීම",
+        "text": "දුන්න Cheques තවමත් Pending ද, Bank එකෙන් Clear වෙලාද, නැත්නම් Bounce වෙලාද කියලා Track කරන්න. දෝෂ සහිත හෝ වැඩිපුර ලැබුණු බඩු Supplier වෙත ආපසු යවන්න. ඒ වෙනුවෙන් ලැබෙන මුදල් හෝ Credit එකත් සටහන් කරන්න."
       },
       "repairs": {
-        "title": "Repair Tickets",
-        "text": "Repair සඳහා ලැබෙන Device එක, දෝෂය සහ Customer විස්තර සටහන් කරන්න. Repair සඳහා අවශ්‍ය Parts Stock එකෙන් ලබාගන්න. ලැබුණු අවස්ථාවේ සිට Repair කර භාරදෙන තෙක් සෑම අදියරක්ම Track කරන්න."
+        "title": "Phone සහ Device Repair වැඩ",
+        "text": "Repair කරන්න ගේන Phone හෝ වෙනත් Device එකේ විස්තර, Customer ගේ විස්තර සහ තියෙන දෝෂය ඇතුළත් කරන්න. Repair එකට අවශ්‍ය Parts Stock එකෙන් ගන්න. භාරගත්ත වෙලාවේ ඉඳලා හදලා භාරදෙනකම් වැඩේ තියෙන තත්ත්වය බලන්න."
       },
       "installments": {
-        "title": "Installment පහසුකම",
-        "text": "භාණ්ඩය අද විකුණන්න. මුදල් පසුව වාරික වශයෙන් ලබාගන්න. Installment Plan එකක් සකස් කර සෑම ගෙවීමක්ම සටහන් කරන්න. තවමත් මුදල් ගෙවීමට ඇති Customerලා සහ ඉතිරි මුදල් පහසුවෙන් බලන්න."
+        "title": "වාරික ක්‍රමයට භාණ්ඩ විකුණන්න",
+        "text": "භාණ්ඩය දැන් විකුණලා මුදල් වාරික වශයෙන් පසුව ලබාගන්න. Customer ට ගෙවීමේ සැලැස්මක් හදලා, ගෙවන හැම වාරිකයක්ම සටහන් කරන්න. තවම ගෙවන්න තියෙන මුදලත් පහසුවෙන් බලන්න."
       },
       "profit": {
-        "title": "ලාභ වාර්තා",
-        "text": "Returns අඩු කළ පසු සැබෑ ලාභය ගණනය කරන්න. එක් එක් Stock Batch එකේ Cost එක අනුව ලාභය ගණනය කර Product, Brand, Category, Supplier, Sale සහ Repair අනුව වාර්තා ලබාගන්න."
+        "title": "ලාභය ගැන විස්තරාත්මක Reports",
+        "text": "භාණ්ඩ විකුණපු මිල සහ ඒවා ගත් මිල අනුව ලාභය බලන්න. Returns අඩු කළ පසු සැබෑ ලාභයත් ගණනය වෙනවා. Product, Brand, Category, Supplier, Sale සහ Repair අනුව Reports ලබාගන්න."
       },
       "staff": {
-        "title": "සේවකයින් සහ අවසර කළමනාකරණය",
-        "text": "සෑම සේවකයෙකුටම තමන්ගේම Login එකක් ලබාදෙන්න. ඔවුන්ට කළ හැකි දේ සීමා කරන්න. පද්ධතියේ සිදුවන වෙනස්කම් සියල්ල Activity Log එකෙන් පරීක්ෂා කරන්න."
+        "title": "සේවකයින්ට වෙන වෙනම Login",
+        "text": "සෑම සේවකයෙකුටම වෙනම Login එකක් දෙන්න. එක් එක් සේවකයාට කරන්න පුළුවන් වැඩ මොනවාද කියලා තීරණය කරන්න. කවුද මොන වෙනස්කම් කළේ කියලත් පසුව බලන්න පුළුවන්."
       }
     },
     "sync": {
-      "title": "Multi-counter Sync",
-      "text": "වෙළඳසැලේ සියලුම PC එකම දත්ත භාවිතා කරමින් වැඩ කරනවා. ඔබේ වෙළඳසැල සඳහාම වෙන්වූ Cloud Database එකක දත්ත ආරක්ෂිතව තබාගන්නවා. Internet නැති වෙලාවටත් වැඩ කරන්න පුළුවන්. නැවත Internet සම්බන්ධ වූ විට දත්ත ස්වයංක්‍රීයව Sync වෙනවා."
+      "title": "සියලුම Counter එකට එකම දත්ත",
+      "text": "කඩේ තියෙන හැම PC එකකින්ම එකම Stock සහ Sales විස්තර බලන්න පුළුවන්. එක Counter එකකින් Sale එකක් කළොත් අනිත් Counter වලත් ඒ වෙනස පෙන්වනවා. Internet නැති වෙලාවටත් වැඩ කරන්න පුළුවන්. Internet ආයෙත් ලැබුණාම දත්ත Sync වෙනවා."
     }
   },
   "counters": {
     "eyebrow": "Multi-counter පහසුකම",
-    "title": "PC කිහිපයක්. වෙළඳසැල එකයි. නැවත නැවත දත්ත ඇතුළත් කරන්න අවශ්‍ය නැහැ.",
-    "text": "ඔබට අවශ්‍ය තරම් Counter එකතු කරන්න. ඉදිරිපස Counter එකෙන් Sale එකක් කළ විට Repair Desk එකේ Stock තොරතුරුත් ඒ අනුව යාවත්කාලීන වෙනවා. Back Office එකෙන් දවසේ ගනුදෙනු වාර්තාත් ඒ මොහොතේම බලාගන්න පුළුවන්. කිසිවෙකුට දත්ත නැවත ඇතුළත් කරන්න අවශ්‍ය නැහැ.",
+    "title": "Counter කිහිපයක් තිබුණත් කඩේ වැඩ එකම විදිහට.",
+    "text": "ඔබේ කඩේට අවශ්‍ය තරම් Counter එකතු කරන්න. ඉස්සරහ Counter එකෙන් බඩුවක් විකුණපු ගමන් Stock එකේ වෙනස Repair Desk එකේ සහ Back Office එකේත් පෙන්වනවා. දවසේ විකුණුම් බලන්නත් වෙනම දත්ත ඇතුළත් කරන්න අවශ්‍ය නැහැ.",
     "points": [
-      "සෑම වෙළඳසැලකටම වෙනම Database එකක්. වෙනත් වෙළඳසැල්වල දත්ත සමඟ කිසිදු මිශ්‍රවීමක් නැහැ.",
-      "Internet නැති වෙලාවටත් වැඩ කරන්න පුළුවන්. නැවත Internet ලැබුණු විට දත්ත Sync වෙනවා.",
+      "සෑම වෙළඳසැලකටම වෙනම Database එකක්. වෙනත් කඩවල දත්ත මෙයට එකතු වෙන්නේ නැහැ.",
+      "Internet නැති වුණත් වැඩ කරන්න පුළුවන්. Internet ආවම දත්ත Sync වෙනවා.",
       "සෑම සේවකයෙකුටම තමන්ගේම Login එකක්."
     ],
     "list": [
@@ -120,21 +121,21 @@
     ],
     "addTitle": "Counter N",
     "addText": "ඔබට අවශ්‍ය තරම් Counter එකතු කරන්න",
-    "dbTitle": "ඔබේ වෙළඳසැලේ Database එක",
-    "dbText": "සියලුම Counter එකම යාවත්කාලීන දත්ත භාවිතා කරයි."
+    "dbTitle": "ඔබේ කඩේටම වෙන්වූ Database එක",
+    "dbText": "හැම Counter එකකින්ම එකම දත්ත භාවිතා කරනවා."
   },
   "repairs": {
-    "eyebrow": "Repairs Desk",
-    "title": "“මගේ Phone එක හදලා ඉවරද?” කියන ප්‍රශ්නයට තත්පර කිහිපයකින් පිළිතුරු දෙන්න.",
-    "text": "Repair සඳහා ලැබෙන සෑම Device එකකටම Job Ticket එකක් සාදන්න. එහි Customer විස්තර, දෝෂය සහ Repair එකේ වත්මන් තත්ත්වය සටහන් කරන්න. Repair සඳහා භාවිතා කරන Parts Stock එකෙන් ලබාගන්නා විට ඒවායේ Batch Cost එකත් සටහන් වෙනවා. ඒ නිසා සෑම Repair එකකම සැබෑ ලාභය වාර්තා කරගන්න පුළුවන්. ඕනෑම Counter එකකින් Repair එකක තත්ත්වය පරීක්ෂා කළ හැකි අතර Warranty තොරතුරුත් අදාළ Job Ticket එක සමඟම තබාගන්නවා.",
+    "eyebrow": "Repair Desk",
+    "title": "\"මගේ Phone එක හදලා ඉවරද?\" කියලා අහනකොට, තත්පර කිහිපයකින් උත්තර දෙන්න.",
+    "text": "Repair කරන්න ගේන හැම Phone එකක්ම හෝ Device එකක්ම System එකට ඇතුළත් කරන්න. Customer ගේ විස්තර, Device එකේ දෝෂය සහ Repair එකේ තත්ත්වය සටහන් කරන්න. Repair එකට ගන්න Parts Stock එකෙන් අඩු වෙනවා. ඒවායේ මිලත් සටහන් වෙන නිසා Repair එකෙන් ලැබුණු සැබෑ ලාභය බලන්න පුළුවන්. කඩේ ඕනෑම Counter එකකින් Repair එකේ තත්ත්වය බලන්නත් පුළුවන්. Warranty විස්තරත් ඒ Repair එක සමඟම තියාගන්න පුළුවන්.",
     "statusGroup": "Repair එකේ තත්ත්වය",
     "stages": [
       "භාරගත්තා",
-      "පරීක්ෂා කරමින්",
-      "අනුමැතිය බලාපොරොත්තුවෙන්",
-      "Repair කරමින්",
-      "Repair අවසන්",
-      "භාරදුන්නා"
+      "පරීක්ෂා කරනවා",
+      "Customer ගේ අනුමැතිය බලාපොරොත්තුවෙන්",
+      "Repair කරනවා",
+      "හදලා ඉවරයි",
+      "Customer ට භාරදුන්නා"
     ],
     "job": "Job #R-0418",
     "desk": "Counter 2 · Repairs Desk",
@@ -149,31 +150,31 @@
   },
   "pricing": {
     "eyebrow": "මිල ගණන්",
-    "title": "Smart Cashier භාවිතා කිරීමට ඔබේ වෙළඳසැලට කොපමණ වැය වෙයිද?",
-    "intro": "ඔබේ වෙළඳසැලේ ප්‍රමාණය, Counter ගණන, Branch ගණන සහ අවශ්‍ය අමතර පහසුකම් තෝරන්න. ඒ අනුව ඇස්තමේන්තු මිල ස්වයංක්‍රීයව වෙනස් වෙනවා.",
-    "shopSize": "වෙළඳසැලේ ප්‍රමාණය",
+    "title": "Smart Cashier භාවිතා කරන්න කොච්චර වියදම් වෙයිද?",
+    "intro": "ඔබේ කඩේ ප්‍රමාණය, Counter ගණන, සේවකයින් ගණන සහ අවශ්‍ය අමතර පහසුකම් තෝරන්න. ඒ අනුව මිල ගණන් මෙතැනින්ම බලාගන්න පුළුවන්.",
+    "shopSize": "කඩේ ප්‍රමාණය",
     "shopSizes": {
-      "small": "කුඩා",
-      "medium": "මධ්‍යම",
-      "large": "විශාල"
+      "small": "කුඩා කඩයක්",
+      "medium": "මධ්‍යම ප්‍රමාණයේ කඩයක්",
+      "large": "විශාල කඩයක්"
     },
     "counters": {
       "label": "Counter ගණන (PCs)",
       "noun": "Counter එකක්"
     },
     "users": {
-      "label": "සේවක Login ගණන",
+      "label": "සේවකයින්ගේ Login ගණන",
       "noun": "සේවක Login එකක්"
     },
     "branches": {
       "label": "Branch ගණන",
       "noun": "Branch එකක්",
-      "hint": "Branch ගණන අනුව මිල ගණනය වේ."
+      "hint": "Branch ගණන වැඩි වෙනකොට මිලත් ඒ අනුව වැඩි වෙනවා."
     },
     "stepperHint": "{included}ක් ඇතුළත් · අමතර එකකට {price}",
     "remove": "{noun}ක් ඉවත් කරන්න",
     "add": "{noun}ක් එකතු කරන්න",
-    "bills": "මාසික Bill ගණන",
+    "bills": "මාසයකට හදන Bills ගණන",
     "tiers": {
       "upto-1000": "Bills 1,000 දක්වා",
       "1001-5000": "Bills 1,001–5,000",
@@ -186,14 +187,14 @@
     "addonItems": {
       "advanced-inventory": {
         "label": "Advanced Inventory",
-        "description": "ඔබේ Stock තොරතුරු Online හරහා කළමනාකරණය කර බලන්න."
+        "description": "ඔබේ Stock විස්තර Online හරහා බලන්න සහ කළමනාකරණය කරන්න."
       }
     },
     "comingSoon": "ළඟදීම",
     "perMonthShort": "/මාසයට",
-    "billingPeriod": "ගෙවීම් කාලසීමාව",
-    "monthly": "මාසික",
-    "annual": "වාර්ෂික",
+    "billingPeriod": "ගෙවීමේ ක්‍රමය",
+    "monthly": "මාසික ගෙවීම",
+    "annual": "වාර්ෂික ගෙවීම",
     "twoMonthsFree": "මාස 2ක් නොමිලේ",
     "plan": "{plan} Plan එක",
     "plans": {
@@ -210,7 +211,7 @@
       "extraUsers": "අමතර සේවක Login ({count} × {price})",
       "billVolume": "මාසික Bill ප්‍රමාණය ({tier})",
       "subtotal": "එකතුව",
-      "shopSize": "වෙළඳසැලේ ප්‍රමාණය: {size} (×{factor})",
+      "shopSize": "කඩේ ප්‍රමාණය: {size} (×{factor})",
       "perBranch": "එක් Branch එකකට",
       "timesBranches": "× Branch {count}ක්",
       "monthly": "මාසික ගාස්තුව",
@@ -218,12 +219,12 @@
       "saving": "වාර්ෂික ගෙවීමෙන් ඉතිරිය (මාස 2ක් නොමිලේ)",
       "annualTotal": "වාර්ෂික මුළු ගාස්තුව"
     },
-    "disclaimerStrong": "මෙහි පෙන්වන මිල ගණන් දළ ඇස්තමේන්තුවක් පමණයි.",
-    "disclaimerText": " ඔබේ වෙළඳසැලට අදාළ නිවැරදි මිල ගණන් දැනගැනීමට WhatsApp හරහා අපව සම්බන්ධ කරගන්න.",
-    "quoteCta": "WhatsApp හරහා මිල ගණන් විමසන්න",
+    "disclaimerStrong": "මෙහි පෙන්වන මිල ගණන් දළ වශයෙන් පෙන්වන ඒවා පමණයි.",
+    "disclaimerText": " ඔබේ කඩේට අදාළ නිවැරදි මිල දැනගන්න WhatsApp හරහා අපෙන් විමසන්න.",
+    "quoteCta": "මිල ගණන් WhatsApp හරහා විමසන්න",
     "quote": {
-      "message": "ආයුබෝවන්, මම Smart Cashier පිළිබඳව වැඩි විස්තර දැනගැනීමට කැමතියි. {details} — ඇස්තමේන්තු මිල {estimate}. කරුණාකර නිවැරදි මිල තහවුරු කර දෙන්න පුළුවන්ද?",
-      "shop": "{size} ප්‍රමාණයේ වෙළඳසැලක්",
+      "message": "ආයුබෝවන්! මම Smart Cashier ගැන වැඩි විස්තර දැනගන්න කැමතියි. {details} — දළ මිල {estimate}. කරුණාකර නිවැරදි මිල තහවුරු කරලා දෙන්න පුළුවන්ද?",
+      "shop": "{size} ප්‍රමාණයේ කඩයක්",
       "pcs": {
         "one": "PC {count}ක්",
         "other": "PCs {count}ක්"
@@ -239,25 +240,25 @@
   },
   "videos": {
     "eyebrow": "වීඩියෝ",
-    "title": "Smart Cashier ක්‍රියා කරන ආකාරය බලන්න."
+    "title": "Smart Cashier වැඩ කරන විදිහ බලන්න."
   },
   "download": {
-    "title": "හෙට සිට ඔබේ වෙළඳසැල Smart Cashier සමඟින් පවත්වාගෙන යන්න.",
-    "text": "අදම ඔබේ Counter PC එකට Install කර දින 7ක් සියලුම පහසුකම් නොමිලේ අත්හදා බලන්න. අවශ්‍ය වෙලාවට තවත් Counter එකතු කරගන්නත් පුළුවන්.",
+    "title": "හෙට ඉඳන් ඔබේ කඩේ වැඩ Smart Cashier සමඟ පහසුවෙන් කරගන්න.",
+    "text": "අදම ඔබේ Counter PC එකට Smart Cashier Install කරලා දවස් 7ක් සියලුම පහසුකම් නොමිලේ අත්හදා බලන්න. අවශ්‍ය වෙලාවට තවත් Counter එකතු කරගන්නත් පුළුවන්.",
     "cta": "Windows සඳහා Download කරන්න",
-    "talk": "අප සමඟ කතා කරන්න",
-    "trial": "දින 7ක් නොමිලේ · Credit Card අවශ්‍ය නැහැ",
-    "allReleases": "සියලුම Versions",
+    "talk": "වැඩි විස්තර දැනගන්න අපට කතා කරන්න",
+    "trial": "දවස් 7ක් නොමිලේ · Credit Card අවශ්‍ය නැහැ",
+    "allReleases": "සියලුම Versions බලන්න",
     "installer": "Windows Installer (.exe)"
   },
   "footer": {
     "nav": "පහළ මෙනුව",
-    "tagline": "ශ්‍රී ලංකාවේ වෙළඳසැල් සඳහා POS පද්ධතියක්.",
+    "tagline": "ශ්‍රී ලංකාවේ කඩ සාප්පු සඳහා සරල POS පද්ධතියක්.",
     "copyright": "© {year} Smart Cashier · ශ්‍රී ලංකාවේ නිෂ්පාදිතයි",
     "whatsapp": "WhatsApp"
   },
   "whatsapp": {
-    "fab": "WhatsApp හරහා අප සමඟ කතා කරන්න",
-    "demoMessage": "ආයුබෝවන්, මට Smart Cashier Demo එකක් ලබාගැනීමට අවශ්‍යයි."
+    "fab": "WhatsApp හරහා අපට Message එකක් එවන්න",
+    "demoMessage": "ආයුබෝවන්! මට Smart Cashier Demo එකක් බලන්න අවශ්‍යයි."
   }
 }
