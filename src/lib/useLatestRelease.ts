@@ -13,7 +13,8 @@ export interface ReleaseInfo {
 const CACHE_KEY = "minipos-latest-release";
 const CACHE_MS = 30 * 60 * 1000;
 
-const fallback: ReleaseInfo = {
+/** The releases page, used until the direct .exe link is known. */
+export const FALLBACK_RELEASE: ReleaseInfo = {
   url:
     ENV.downloadUrl ||
     ENV.releasesPageUrl ||
@@ -42,17 +43,38 @@ function writeCache(info: ReleaseInfo) {
   }
 }
 
-type GhRelease = {
+export type GhRelease = {
   tag_name?: string;
   assets?: { name: string; size: number; browser_download_url: string }[];
 };
 
-/** Latest Windows installer from the public GitHub releases repo, with a safe fallback. */
-export function useLatestRelease(): ReleaseInfo {
-  const [info, setInfo] = useState<ReleaseInfo>(() => readCache() ?? fallback);
+/** Turns a GitHub "latest release" answer into what the page shows. Null if it has no .exe. */
+export function releaseFromGitHub(rel: GhRelease): ReleaseInfo | null {
+  const exe = rel.assets?.find((a) => /\.exe$/i.test(a.name));
+  if (!exe) return null;
+  return {
+    url: exe.browser_download_url,
+    version: rel.tag_name ?? null,
+    sizeMb: Math.round(exe.size / (1024 * 1024)),
+    direct: true,
+  };
+}
+
+/**
+ * Latest Windows installer. `initial` is the release read at build time, so the
+ * prerendered page already shows the version and the direct link; the browser
+ * then checks GitHub again, at most every 30 minutes, in case a newer one is out.
+ */
+export function useLatestRelease(initial: ReleaseInfo): ReleaseInfo {
+  const [info, setInfo] = useState<ReleaseInfo>(initial);
 
   useEffect(() => {
-    if (!ENV.githubRepo || info.direct) return;
+    const cached = readCache();
+    if (cached) {
+      setInfo(cached);
+      return;
+    }
+    if (!ENV.githubRepo) return;
     const ctrl = new AbortController();
     fetch(`https://api.github.com/repos/${ENV.githubRepo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
@@ -60,22 +82,16 @@ export function useLatestRelease(): ReleaseInfo {
     })
       .then((r) => (r.ok ? (r.json() as Promise<GhRelease>) : Promise.reject(new Error(String(r.status)))))
       .then((rel) => {
-        const exe = rel.assets?.find((a) => /\.exe$/i.test(a.name));
-        if (!exe) return;
-        const next: ReleaseInfo = {
-          url: exe.browser_download_url,
-          version: rel.tag_name ?? null,
-          sizeMb: Math.round(exe.size / (1024 * 1024)),
-          direct: true,
-        };
+        const next = releaseFromGitHub(rel);
+        if (!next) return;
         writeCache(next);
         setInfo(next);
       })
       .catch(() => {
-        /* keep the fallback link */
+        /* keep what we have */
       });
     return () => ctrl.abort();
-  }, [info.direct]);
+  }, []);
 
   return info;
 }

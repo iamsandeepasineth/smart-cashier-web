@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_DOWNLOAD_URL?: string;
   readonly VITE_RELEASES_PAGE_URL?: string;
   readonly VITE_BASE_PATH?: string;
+  readonly VITE_SITE_URL?: string;
 }
 
 interface ImportMeta {

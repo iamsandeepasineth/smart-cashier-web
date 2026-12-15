@@ -34,7 +34,7 @@ export function DownloadCta({ release }: { release: ReleaseInfo }) {
               )}
             </div>
             <span className="text-[13px] text-on-dark">
-              {releaseLine(release, t("download.installer"))} · {t("download.trial")}
+              {releaseLine(release, t("download.installer"))} · {t("hero.windows")} · {t("download.trial")}
             </span>
             {ENV.releasesPageUrl && (
               <a href={ENV.releasesPageUrl} target="_blank" rel="noopener" className="text-[13px] text-on-dark underline underline-offset-4 hover:text-white">

@@ -1,0 +1,2 @@
+/* Sinhala font. Built as its own stylesheet and linked only from the /si/ pages. */
+@import "@fontsource-variable/noto-sans-sinhala";

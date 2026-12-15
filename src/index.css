@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
-  --font-display: "Inter Tight", "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
-  --font-app: "Geist", "Inter", system-ui, sans-serif;
+  /* Self-hosted (@fontsource-variable, imported in main.tsx). Noto Sans Sinhala is loaded only on /si/ pages. */
+  --font-sans: "Inter Variable", "Noto Sans Sinhala Variable", system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", "Noto Sans Sinhala Variable", system-ui, sans-serif;
+  --font-app: "Inter Variable", system-ui, sans-serif;
 
   /* Site: Smart Cashier brand (emerald + gold, from the app icon) */
   --color-ink: #0b2e20;        /* deep forest: headings, dark panels */
@@ -31,7 +32,7 @@
   --color-app-cont: #f1edec;
   --color-app-high: #ebe7e6;
   --color-app-border: #c6c7c1;
-  --color-app-muted: #767872;
+  --color-app-muted: #5f615b;  /* darker than the app (#767872) so small text passes 4.5:1 */
   --color-app-warn: #b45309;
   --color-app-warn-bg: #fef3c7;
   --color-app-bad: #ba1a1a;
@@ -97,6 +98,10 @@ p { text-wrap: pretty; }
 /* Text logo: the gold coin is the dot of the "i". The +.02em offsets the -0.04em letter-spacing,
    which narrows the box, so the coin sits over the middle of the stem. */
 .wm-i { position: relative; display: inline-block; }
+/* The real "i" stays in the text but is not painted; the dotless "ı" is drawn in its place.
+   "/ ''" keeps the drawn letter out of the accessible name. */
+.wm-i-letter { color: transparent; }
+.wm-i::before { content: "\131"; content: "\131" / ""; position: absolute; left: 0; top: 0; }
 .wm-coin {
   position: absolute; left: calc(50% + .02em); top: .035em; width: .2em; height: .2em; transform: translateX(-50%);
   border-radius: 50%; background: linear-gradient(135deg, #fff1a8, #ffc93c); box-shadow: inset 0 0 0 .026em #16855a;

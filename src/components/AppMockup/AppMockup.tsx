@@ -1,12 +1,22 @@
 import type React from "react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   BarChart3, CheckCircle2, CircleDollarSign, ClipboardList, LifeBuoy, LogOut, Minus, Package, Plus, Search, Settings,
   ShoppingCart, Square, Store, Trash2, Truck, Undo2, UserRound, Wallet, Wrench, X,
 } from "lucide-react";
 import { LOW_STOCK, formatLkr, type DemoSale } from "./demoSale";
+import { useIsoLayoutEffect } from "../../lib/ssr";
 
 const ICON = `${import.meta.env.BASE_URL}icon.svg`;
+
+/**
+ * Picture of the demo for readers without JavaScript (some crawlers, AI tools). Inside <noscript>,
+ * so browsers that run the live demo never download it. Remake public/demo-screen.webp if the demo changes.
+ */
+const STATIC_SCREEN =
+  `<img src="${import.meta.env.BASE_URL}demo-screen.webp" width="1080" height="624" loading="lazy" decoding="async" ` +
+  `alt="Smart Cashier POS checkout screen: product search, stock levels for each product, and the cart with total and Checkout button" ` +
+  `style="display:block;width:100%;height:auto" />`;
 
 // Same menu, in the same order, as the desktop app (apps/desktop/src/layout/AppLayout.tsx).
 const NAV = [
@@ -32,30 +42,56 @@ const DESIGN_H = TITLE_H + CONTENT_H;
 const caps = "text-[11px] font-semibold uppercase leading-4 tracking-[0.05em]";
 
 /**
+ * Below this scale (phones) the search box and the quantity buttons are only a few pixels
+ * tall, too small to tap. There they are shown but switched off (inert); tapping products,
+ * Customer and Checkout still works.
+ */
+const COMPACT_SCALE = 0.5;
+const inert = (on: boolean) => (on ? ({ inert: "" } as Record<string, string>) : {});
+
+/**
  * A faithful, interactive replica of the real Smart Cashier "Current Sale" screen.
  * It is always laid out like the desktop app, then scaled to fit the available width,
  * so phones and tablets see the same screen as a computer.
+ *
+ * The prerendered HTML holds only the empty frame: the demo's sample products are not
+ * page content, so crawlers never see them. The frame keeps its size with CSS
+ * (aspect-ratio), so nothing moves when the demo appears.
  */
 export function AppMockup({ sale }: { sale: DemoSale }) {
   const outer = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  // null until measured in the browser
+  const [scale, setScale] = useState<number | null>(null);
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const fit = () => setScale(Math.min(1, el.clientWidth / DESIGN_W));
+    let raf = 0;
+    const fit = () => {
+      raf = 0;
+      const next = Math.min(1, el.clientWidth / DESIGN_W);
+      setScale((prev) => (prev !== null && Math.abs(prev - next) < 0.001 ? prev : next));
+    };
     fit();
-    const ro = new ResizeObserver(fit);
+    const ro = new ResizeObserver(() => {
+      if (!raf) raf = requestAnimationFrame(fit);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <div
       ref={outer}
-      className="overflow-hidden rounded-[14px] shadow-[0_1px_2px_rgba(17,17,17,.06),0_40px_80px_-32px_rgba(17,17,17,.35)]"
-      style={{ height: DESIGN_H * scale }}
+      data-nosnippet=""
+      className="overflow-hidden rounded-[14px] bg-app-bg shadow-[0_1px_2px_rgba(17,17,17,.06),0_40px_80px_-32px_rgba(17,17,17,.35)]"
+      style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}`, maxHeight: DESIGN_H }}
     >
+      <noscript dangerouslySetInnerHTML={{ __html: STATIC_SCREEN }} />
+      {scale !== null && (
       <div
         role="region"
         lang="en"
@@ -67,11 +103,12 @@ export function AppMockup({ sale }: { sale: DemoSale }) {
         <div className="flex" style={{ height: CONTENT_H }}>
           <Sidebar />
           <div className="flex min-w-0 flex-1">
-            <ProductArea sale={sale} />
-            <Cart sale={sale} />
+            <ProductArea sale={sale} compact={scale < COMPACT_SCALE} />
+            <Cart sale={sale} compact={scale < COMPACT_SCALE} />
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }
@@ -134,7 +171,7 @@ function Sidebar() {
   );
 }
 
-function ProductArea({ sale }: { sale: DemoSale }) {
+function ProductArea({ sale, compact }: { sale: DemoSale; compact: boolean }) {
   const [q, setQ] = useState("");
   const list = sale.products.filter(
     (p) => !q || p.name.toLowerCase().includes(q.toLowerCase()) || p.brand.toLowerCase().includes(q.toLowerCase()),
@@ -144,7 +181,7 @@ function ProductArea({ sale }: { sale: DemoSale }) {
     <div className="min-w-0 flex-1 space-y-4 overflow-y-auto p-6">
       <div className="flex items-center gap-3">
         <div>
-          <h3 className="m-0 font-app text-[24px] font-bold leading-8 tracking-[-0.02em]">Current Sale</h3>
+          <p className="m-0 font-app text-[24px] font-bold leading-8 tracking-[-0.02em]">Current Sale</p>
           <p className="m-0 mt-0.5 text-[12px] text-app-muted">Search for a product or scan a barcode to begin</p>
         </div>
         <span aria-hidden="true" className="ml-auto inline-flex h-9 items-center gap-2 rounded-md border border-app-border bg-white px-3 text-[14px] font-medium">
@@ -152,7 +189,7 @@ function ProductArea({ sale }: { sale: DemoSale }) {
         </span>
       </div>
 
-      <label className="relative block">
+      <label className="relative block" {...inert(compact)}>
         <span className="sr-only">Search products</span>
         <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-app-muted" />
         <input
@@ -210,7 +247,7 @@ function Chip({ tone, children }: { tone: "warn" | "bad" | "neutral"; children: 
   return <span className={`inline-flex max-w-full truncate rounded-full border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] ${cls}`}>{children}</span>;
 }
 
-function Cart({ sale }: { sale: DemoSale }) {
+function Cart({ sale, compact }: { sale: DemoSale; compact: boolean }) {
   const btn = "grid h-7 w-7 cursor-pointer place-items-center text-[#454743] transition-colors hover:bg-[#ddd9d8] disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <div className="flex w-80 shrink-0 flex-col border-l border-app-border bg-app-low">
@@ -229,7 +266,7 @@ function Cart({ sale }: { sale: DemoSale }) {
           <div className="flex flex-col items-center justify-center gap-2 py-12">
             <ShoppingCart size={32} className="text-app-border" />
             <p className="m-0 text-[14px] text-app-muted">Cart is empty</p>
-            <p className="m-0 text-[12px] text-app-muted/70">Search for a product to add it</p>
+            <p className="m-0 text-[12px] text-app-muted">Search for a product to add it</p>
           </div>
         )}
 
@@ -248,7 +285,7 @@ function Cart({ sale }: { sale: DemoSale }) {
               </button>
             </div>
             <div className="flex items-center justify-between">
-              <div className="flex items-center overflow-hidden rounded-lg border border-app-border bg-[#e5e2e1]">
+              <div className="flex items-center overflow-hidden rounded-lg border border-app-border bg-[#e5e2e1]" {...inert(compact)}>
                 <button type="button" aria-label="Decrease quantity" disabled={sale.paid || l.qty <= 1} onClick={() => sale.change(l.product.id, -1)} className={btn}>
                   <Minus size={12} />
                 </button>

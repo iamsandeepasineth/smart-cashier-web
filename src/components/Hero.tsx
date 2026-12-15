@@ -2,7 +2,8 @@ import { AppMockup } from "./AppMockup/AppMockup";
 import { formatLkr, useDemoSale } from "./AppMockup/demoSale";
 import { DownloadIcon, WhatsAppIcon, btnDark, btnLight, section } from "./ui";
 import { useCountUp, useScrollTilt } from "../lib/motion";
-import { releaseLine, type ReleaseInfo } from "../lib/useLatestRelease";
+import { useMounted } from "../lib/ssr";
+import type { ReleaseInfo } from "../lib/useLatestRelease";
 import { hasWhatsApp, whatsappLink } from "../lib/whatsapp";
 import { useI18n } from "../i18n";
 
@@ -11,6 +12,7 @@ export function Hero({ release }: { release: ReleaseInfo }) {
   const sale = useDemoSale();
   const tiltRef = useScrollTilt<HTMLDivElement>();
   const today = useCountUp(sale.today);
+  const mounted = useMounted();
 
   return (
     <section id="top" className={`${section} relative pt-16 text-center sm:pt-[88px]`}>
@@ -33,11 +35,11 @@ export function Hero({ release }: { release: ReleaseInfo }) {
         )}
       </div>
       <p className="m-0 mt-4 text-[13px] text-muted">
-        {t("hero.trial")} · {release.version ? releaseLine(release, t("download.installer")) : t("hero.windows")}
+        {[t("hero.trial"), t("hero.windows"), release.version, release.sizeMb ? `${release.sizeMb} MB` : null].filter(Boolean).join(" · ")}
       </p>
 
-      {/* Real app, interactive */}
-      <div className="mt-14 rounded-[28px] bg-soft p-3 text-left sm:mt-[72px] sm:p-[clamp(16px,3.5vw,48px)]">
+      {/* Real app, interactive. Sample data: kept out of search snippets. */}
+      <div data-nosnippet="" className="mt-14 rounded-[28px] bg-soft p-3 text-left sm:mt-[72px] sm:p-[clamp(16px,3.5vw,48px)]">
         <div ref={tiltRef} className="tilt">
           <AppMockup sale={sale} />
         </div>
@@ -50,14 +52,18 @@ export function Hero({ release }: { release: ReleaseInfo }) {
           </div>
           <div className="flex flex-col gap-2.5 rounded-[18px] bg-white p-5">
             <span className="text-[13px] text-muted">{t("hero.lowLabel")}</span>
-            {sale.lowStock.slice(0, 3).map((s) => (
-              <div key={s.name} className="flex justify-between gap-3 text-[14px]">
-                <span className="truncate">{s.name}</span>
-                <span className={`shrink-0 font-semibold ${s.stock <= 0 ? "text-app-bad" : "text-[#B4470E]"}`}>
-                  {s.stock <= 0 ? t("hero.out") : t("hero.left", { count: s.stock })}
-                </span>
-              </div>
-            ))}
+            {/* Sample products appear only in the browser, so crawlers don't read them as page text.
+                Until then, empty rows hold the space. */}
+            {mounted
+              ? sale.lowStock.slice(0, 3).map((s) => (
+                  <div key={s.name} className="flex justify-between gap-3 text-[14px]">
+                    <span className="truncate">{s.name}</span>
+                    <span className={`shrink-0 font-semibold ${s.stock <= 0 ? "text-app-bad" : "text-[#B4470E]"}`}>
+                      {s.stock <= 0 ? t("hero.out") : t("hero.left", { count: s.stock })}
+                    </span>
+                  </div>
+                ))
+              : [0, 1, 2].map((i) => <div key={i} aria-hidden="true" className="h-[21.7px]" />)}
           </div>
           <div className="flex flex-col gap-1.5 rounded-[18px] bg-[linear-gradient(135deg,#16855a,#0b5a3a)] p-5 text-white">
             <span className="text-[13px] text-on-dark">{t("hero.repairsLabel")}</span>

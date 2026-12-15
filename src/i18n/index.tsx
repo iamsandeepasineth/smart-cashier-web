@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 import en from "./en.json";
 import si from "./si.json";
+import { DEFAULT_LANG, LANGUAGES, type Lang } from "./langs";
 
 /**
  * Website languages. Every piece of text lives in one JSON file per language:
@@ -9,9 +10,7 @@ import si from "./si.json";
  * To change wording, edit the JSON. To add a key, add it to both files.
  */
 export type Messages = typeof en;
-export const LANGUAGES = ["en", "si"] as const;
-export type Lang = (typeof LANGUAGES)[number];
-export const DEFAULT_LANG: Lang = "en";
+export { DEFAULT_LANG, LANGUAGES, type Lang };
 
 // `si` must have the same shape as `en`; TypeScript flags a missing key here.
 export const MESSAGES: Record<Lang, Messages> = { en, si };
@@ -46,25 +45,28 @@ export function translate(lang: Lang, key: TextKey, vars?: Vars) {
   return format(lookup(MESSAGES[lang], key) ?? lookup(MESSAGES.en, key) ?? key, vars);
 }
 
-const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGUAGES as readonly string[]).includes(v);
+export const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGUAGES as readonly string[]).includes(v);
 
-/** ?lang=si in the address, then the visitor's last choice, then the browser language. */
-export function initialLang(): Lang {
+/** Remembers the visitor's choice. The page language itself always comes from the address (/ or /si/). */
+export function rememberLang(lang: Lang) {
   try {
-    const fromUrl = new URLSearchParams(window.location.search).get("lang");
-    if (isLang(fromUrl)) return fromUrl;
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (isLang(saved)) return saved;
+    localStorage.setItem(STORAGE_KEY, lang);
   } catch {
     /* storage blocked - fine */
   }
-  const browser = (navigator.languages ?? [navigator.language]).map((l) => l.toLowerCase());
-  return browser.some((l) => l.startsWith("si")) ? "si" : DEFAULT_LANG;
+}
+
+export function savedLang(): Lang | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return isLang(saved) ? saved : null;
+  } catch {
+    return null;
+  }
 }
 
 interface I18n {
   lang: Lang;
-  setLang: (lang: Lang) => void;
   /** All messages of the current language, for lists and keys picked at run time. */
   m: Messages;
   t: (key: TextKey, vars?: Vars) => string;
@@ -74,37 +76,17 @@ interface I18n {
 
 const I18nContext = createContext<I18n | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
-
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* storage blocked - fine */
-    }
-  }, []);
-
-  // Keep <html lang>, the tab title and the description in step with the language.
-  useEffect(() => {
-    const m = MESSAGES[lang];
-    document.documentElement.lang = lang;
-    document.title = m.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", m.meta.description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", m.meta.title);
-  }, [lang]);
-
+/** The language is fixed per page: English at /, Sinhala at /si/. */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   const value = useMemo<I18n>(() => {
     const m = MESSAGES[lang];
     return {
       lang,
-      setLang,
       m,
       t: (key, vars) => translate(lang, key, vars),
       plural: (forms, count, vars) => format(count === 1 ? forms.one : forms.other, { count, ...vars }),
     };
-  }, [lang, setLang]);
+  }, [lang]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
