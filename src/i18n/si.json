@@ -1,8 +1,7 @@
-
 {
   "meta": {
-    "title": "Smart Cashier — Windows සඳහා POS පද්ධතිය",
-    "description": "Smart Cashier සමඟ ඔබේ කඩේ වැඩ ඔක්කොම එකම තැනකින් පහසුවෙන් කරගන්න. Sales, Returns, Stock Batches, Wholesale Prices, Repairs, Installments සහ Suppliers කළමනාකරණය කරන්න. කඩේ සියලුම Counter එකම දත්ත භාවිතා කරයි. දවස් 7ක් නොමිලේ අත්හදා බලන්න."
+    "title": "Smart Cashier POS — ශ්‍රී ලංකාවේ කඩ සඳහා Windows POS පද්ධතිය",
+    "description": "ශ්‍රී ලංකාවේ කඩ සඳහා Windows POS: Billing, Stock Batches, IMEI, Repairs, වාරික සහ Counter කිහිපයක Sync. දවස් 7ක් නොමිලේ අත්හදා බලන්න."
   },
   "language": {
     "label": "භාෂාව",
@@ -20,6 +19,7 @@
     "counters": "Multi-counter පහසුකම",
     "repairs": "Repair වැඩ",
     "pricing": "මිල ගණන්",
+    "faq": "නිතර අසන ප්‍රශ්න",
     "download": "Download",
     "openMenu": "මෙනුව විවෘත කරන්න",
     "closeMenu": "මෙනුව වසන්න"
@@ -236,6 +236,23 @@
       },
       "perYear": "වසරකට {price}",
       "perMonth": "මාසයකට {price}"
+    },
+    "summary": {
+      "title": "මිල ලැයිස්තුව",
+      "base": "මූලික Subscription ගාස්තුව",
+      "baseValue": "මාසයකට {price} · Counter {counters}ක් සහ සේවක Login {users}ක් ඇතුළත්",
+      "bills": "මාසයකට හදන Bills ගණන",
+      "billsValue": "Bills ගණන අනුව මාසයකට {min} සිට {max} දක්වා",
+      "extraCounter": "අමතර Counter (PC) එකකට",
+      "extraUser": "අමතර සේවක Login එකකට",
+      "perMonthValue": "මාසයකට {price}",
+      "shopSize": "කඩේ ප්‍රමාණය",
+      "shopSizeValue": "කුඩා ×{small} · මධ්‍යම ×{medium} · විශාල ×{large}",
+      "branches": "Branch ගණන",
+      "branchesValue": "මිල × Branch ගණන",
+      "annual": "වාර්ෂික ගෙවීම",
+      "annualValue": "මාස {charged}කට ගෙවා මාස {given}ක් භාවිතා කරන්න (මාස {free}ක් නොමිලේ)",
+      "note": "මේවා දළ මිල ගණන් පමණයි. ඔබේ කඩේට නිවැරදි මිල දැනගන්න WhatsApp හරහා අපෙන් විමසන්න."
     }
   },
   "videos": {
@@ -251,11 +268,207 @@
     "allReleases": "සියලුම Versions බලන්න",
     "installer": "Windows Installer (.exe)"
   },
+  "faq": {
+    "eyebrow": "නිතර අසන ප්‍රශ්න",
+    "title": "කඩ හිමියන් නිතර අහන ප්‍රශ්න.",
+    "items": [
+      {
+        "id": "what",
+        "q": "Smart Cashier POS කියන්නේ මොකක්ද?",
+        "a": "Smart Cashier POS කියන්නේ ශ්‍රී ලංකාවේ කඩ සඳහා, විශේෂයෙන්ම Mobile Phone සහ Repair කඩ සඳහා හදපු Windows POS App එකක්. Sales, Returns, Stock Batches, IMEI, Repairs, වාරික සහ Suppliers එකම App එකකින් කළමනාකරණය කරන්න පුළුවන්. හැම Counter PC එකක්ම එකම Cloud Database එකක් භාවිතා කරනවා."
+      },
+      {
+        "id": "cost",
+        "q": "Smart Cashier සඳහා කොච්චර වියදම් වෙනවද?",
+        "a": "එක Counter එකක් තියෙන මධ්‍යම ප්‍රමාණයේ කඩයකට මාසයකට දළ වශයෙන් {typical}ක් වෙනවා. මිල කඩේ ප්‍රමාණය, Counter ගණන, සේවක Login ගණන, මාසික Bills ගණන සහ Branch ගණන අනුව වෙනස් වෙනවා. වාර්ෂිකව ගෙව්වොත් මාස 2ක් නොමිලේ. නිවැරදි මිල දැනගන්න WhatsApp හරහා අපෙන් විමසන්න."
+      },
+      {
+        "id": "trial",
+        "q": "නොමිලේ අත්හදා බලන්න පුළුවන්ද? Credit Card එකක් ඕනෙද?",
+        "a": "ඔව්, දවස් 7ක් සියලුම පහසුකම් නොමිලේ අත්හදා බලන්න පුළුවන්. Credit Card එකක් අවශ්‍ය නැහැ. Windows Installer එක Download කරලා ඔබේ Counter PC එකට Install කරන්න."
+      },
+      {
+        "id": "offline",
+        "q": "Internet නැතුව Smart Cashier වැඩ කරනවද?",
+        "a": "ඔව්. Internet නැති වෙලාවටත් Smart Cashier වැඩ කරනවා. Internet ආයෙත් ලැබුණාම ඔබේ කඩේ Cloud Database එක සමඟ දත්ත Sync වෙනවා."
+      },
+      {
+        "id": "counters",
+        "q": "PC හෝ Counter කිහිපයක භාවිතා කරන්න පුළුවන්ද?",
+        "a": "ඔව්. ඔබට අවශ්‍ය තරම් Counter එකතු කරන්න. කඩේ හැම PC එකක්ම එකම දත්ත භාවිතා කරනවා. එක Counter එකක් මිලට ඇතුළත්; අමතර Counter එකකට මාසයකට {counter}යි."
+      },
+      {
+        "id": "imei",
+        "q": "Mobile Phone වල IMEI අංක Track කරන්න පුළුවන්ද?",
+        "a": "ඔව්. Checkout එකේදී IMEI එක Scan හෝ Search කරන්න, එක් එක් Stock Batch එකේ IMEI අංක වෙන වෙනම Track කරන්න, සහ Return හෝ මාරු කිරීමකදී IMEI එකෙන් කලින් කළ Sale එක සොයාගන්න පුළුවන්."
+      },
+      {
+        "id": "repairs",
+        "q": "Phone Repair වැඩ මේකෙන් කළමනාකරණය කරන්න පුළුවන්ද?",
+        "a": "ඔව්. Repair කරන්න ගේන හැම Device එකකටම Customer, දෝෂය සහ තත්ත්වය සමඟ Repair Ticket එකක් හැදෙනවා, භාරගත්ත වෙලාවේ ඉඳන් භාරදෙනකම්. Parts Stock එකෙන් ඒවායේ Batch මිලට අඩු වෙන නිසා හැම Repair එකකම සැබෑ ලාභය Reports වල පෙන්වනවා."
+      },
+      {
+        "id": "wholesale",
+        "q": "Wholesale මිල සහ වාරික ක්‍රමය තියෙනවද?",
+        "a": "ඔව්, දෙකම තියෙනවා. Customer කෙනෙක් Wholesale ලෙස සලකුණු කළාම එයාට හැම Batch එකකම Wholesale මිල ඉබේම යෙදෙනවා. වාරික සඳහා ගෙවීමේ සැලැස්මක් හදලා, හැම ගෙවීමක්ම සටහන් කරලා, තව කවුද කොච්චර ගෙවන්න තියෙනවද කියලා බලන්න පුළුවන්."
+      },
+      {
+        "id": "sinhala",
+        "q": "Smart Cashier සිංහලෙන් තියෙනවද?",
+        "a": "මේ Website එක ඉංග්‍රීසි සහ සිංහල භාෂා දෙකෙන්ම තියෙනවා. App එකේ Screens දැනට ඉංග්‍රීසියෙන් පමණයි."
+      },
+      {
+        "id": "computer",
+        "q": "මට මොන වගේ Computer එකක් ඕනෙද?",
+        "a": "Windows 10 හෝ Windows 11 තියෙන PC එකක්. ඔබේ Receipt Printer එක හෝ Barcode Scanner එක වැඩ කරනවද කියලා දැනගන්න WhatsApp හරහා අපෙන් විමසන්න."
+      },
+      {
+        "id": "mobileApp",
+        "q": "Mobile Phone App එකක් තියෙනවද?",
+        "a": "තවම නැහැ. Smart Cashier කියන්නේ Counter PC සඳහා හදපු Windows App එකක්. දැනට Android හෝ iPhone App එකක් නැහැ."
+      },
+      {
+        "id": "data",
+        "q": "මගේ කඩේ දත්ත වෙනත් කඩවල දත්ත එක්ක මිශ්‍ර වෙනවද?",
+        "a": "නැහැ. හැම කඩේකටම වෙනම Cloud Database එකක් තියෙනවා, වෙනත් කඩවල දත්ත එක්ක කවදාවත් මිශ්‍ර වෙන්නේ නැහැ. හැම සේවකයෙකුටම තමන්ගේම Login එකක් තියෙනවා, Activity Log එකෙන් හැම වෙනස්කමක්ම බලන්න පුළුවන්."
+      }
+    ]
+  },
+  "pages": {
+    "breadcrumbHome": "මුල් පිටුව",
+    "features": {
+      "title": "Smart Cashier POS විශේෂාංග — Billing, Stock, IMEI, Repairs",
+      "description": "Smart Cashier POS හි සියලුම විශේෂාංග: ඉක්මන් Billing, Stock Batches, IMEI, Wholesale මිල, Returns, GRN, Repairs, වාරික සහ ලාභ Reports.",
+      "h1": "Smart Cashier POS විශේෂාංග",
+      "intro": "Sales, Returns, Stock Batches, Wholesale Prices, Repairs, වාරික සහ Suppliers එකම Windows App එකකින්. කඩේ හැම Counter එකක්ම එකම දත්ත භාවිතා කරනවා."
+    },
+    "pricing": {
+      "title": "Smart Cashier POS මිල ගණන් — ශ්‍රී ලංකාවේ POS පද්ධතියක මිල",
+      "description": "Smart Cashier POS ඔබේ කඩේට කොච්චර වියදම් වෙයිද බලන්න. මූලික මිල, Counter, සේවක Login, Bills ගණන සහ Branch. වාර්ෂිකව ගෙව්වොත් මාස 2ක් නොමිලේ.",
+      "h1": "Smart Cashier POS මිල ගණන්",
+      "intro": "මිල ගණන් ශ්‍රී ලංකා රුපියල් වලින්, මාසයකට. Calculator එකෙන් දළ මිලක් බලන්න, නැත්නම් ඊට පහළින් ඇති සම්පූර්ණ මිල ලැයිස්තුව බලන්න.",
+      "faqTitle": "මිල ගැන ප්‍රශ්න"
+    },
+    "download": {
+      "title": "Windows 10 සහ 11 සඳහා Smart Cashier POS Download කරන්න",
+      "description": "Windows 10 සහ 11 සඳහා Smart Cashier POS Installer එක Download කරන්න. දවස් 7ක් සියලුම පහසුකම් නොමිලේ. Credit Card අවශ්‍ය නැහැ.",
+      "h1": "Windows සඳහා Smart Cashier POS Download කරන්න",
+      "intro": "ඔබේ Counter PC එකට Smart Cashier Install කරලා දවස් 7ක් සියලුම පහසුකම් නොමිලේ අත්හදා බලන්න. Credit Card අවශ්‍ය නැහැ.",
+      "version": "අලුත්ම Version එක",
+      "size": "Download ප්‍රමාණය",
+      "requirements": "වැඩ කරන්නේ",
+      "requirementsValue": "Windows 10 සහ Windows 11",
+      "internet": "Internet",
+      "internetValue": "Counter අතර Sync වෙන්න අවශ්‍යයි. Internet නැති වෙලාවටත් වැඩ කරලා පසුව Sync වෙනවා.",
+      "stepsTitle": "Install කරන විදිහ",
+      "steps": [
+        "Windows Installer (.exe) එක Download කරන්න.",
+        "File එක Open කරලා පියවර අනුව Smart Cashier Install කරන්න.",
+        "Smart Cashier Open කරලා දවස් 7ක නොමිලේ අත්හදා බැලීම පටන් ගන්න."
+      ],
+      "help": "Install කරන්න උදව් ඕනෙද? WhatsApp හරහා අපට Message එකක් එවන්න."
+    },
+    "mobileShop": {
+      "title": "ශ්‍රී ලංකාවේ Mobile කඩ සඳහා POS පද්ධතිය | Smart Cashier",
+      "description": "ශ්‍රී ලංකාවේ Mobile Phone කඩ සඳහා POS: IMEI Tracking, Repair Tickets, වාරික, Wholesale මිල සහ Accessories Stock Batches.",
+      "h1": "ශ්‍රී ලංකාවේ Mobile Phone කඩ සඳහා POS පද්ධතිය",
+      "intro": "TODO (owner): මේ පාඨය පරීක්ෂා කරන්න. Smart Cashier POS හැම Phone එකක්ම IMEI එකෙන් Track කරනවා, Accessories ඒවායේම මිල සහිත Stock Batches ලෙස තියාගන්නවා, Repair Tickets සහ වාරික කළමනාකරණය කරනවා, Wholesale Customers ට ඔවුන්ගේම මිල යොදනවා.",
+      "featuresTitle": "Phone සහ Accessories කඩ සඳහාම හදපු"
+    },
+    "repairShop": {
+      "title": "Phone Repair කඩ සඳහා Software | Smart Cashier POS",
+      "description": "Phone Repair කඩ සඳහා Software: Repair Tickets, භාරගැනීමේ සිට භාරදීම දක්වා තත්ත්වය, Stock එකෙන් Parts, Warranty සහ Repair ලාභය.",
+      "h1": "Phone Repair කඩ සඳහා Software",
+      "intro": "TODO (owner): මේ පාඨය පරීක්ෂා කරන්න. Repair කරන්න ගේන හැම Device එකකටම Customer, දෝෂය සහ තත්ත්වය සමඟ Job Ticket එකක් හැදෙනවා. Parts Stock එකෙන් Batch මිලට අඩු වෙන නිසා හැම Repair එකකම සැබෑ ලාභය බලන්න පුළුවන්."
+    },
+    "contact": {
+      "title": "Smart Cashier POS අමතන්න — Demo, මිල ගණන් සහ උදව්",
+      "description": "Demo එකක්, ඔබේ කඩේට මිල ගණන් හෝ App එක ගැන උදව් සඳහා WhatsApp, දුරකථන හෝ Email හරහා Smart Cashier POS අමතන්න.",
+      "h1": "Smart Cashier අමතන්න",
+      "intro": "Demo එකක්, ඔබේ කඩේට නිවැරදි මිල, හෝ App එක ගැන උදව් ඉල්ලන්න. ඉක්මනින්ම අපව සම්බන්ධ කරගන්න පුළුවන් WhatsApp හරහා."
+    },
+    "about": {
+      "title": "Smart Cashier POS ගැන",
+      "description": "ශ්‍රී ලංකාවේ කඩ සඳහා ශ්‍රී ලංකාවේ හදපු Windows POS App එකක් වන Smart Cashier POS ගැන.",
+      "h1": "Smart Cashier ගැන",
+      "intro": "Smart Cashier කියන්නේ ශ්‍රී ලංකාවේ කඩ සඳහා, ශ්‍රී ලංකාවේ හදපු POS App එකක්.",
+      "sections": [
+        {
+          "heading": "අපි කවුද",
+          "text": "TODO (owner): Smart Cashier හදන්නේ කවුද, කවදා සිටද."
+        },
+        {
+          "heading": "ව්‍යාපාරික විස්තර",
+          "text": "TODO (owner): ලියාපදිංචි ව්‍යාපාර නාමය, ලියාපදිංචි අංකය සහ ලිපිනය."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය | Smart Cashier POS",
+      "description": "Smart Cashier POS ඔබේ කඩේ දත්ත එකතු කරන, ගබඩා කරන සහ ආරක්ෂා කරන ආකාරය.",
+      "h1": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
+      "intro": "TODO (owner): මෙම ප්‍රතිපත්තිය බලපැවැත්වෙන දිනය එක් කරන්න.",
+      "sections": [
+        {
+          "heading": "ඔබේ දත්ත සඳහා වගකිව යුත්තේ කවුද",
+          "text": "TODO (owner): දත්ත පාලකයාගේ ව්‍යාපාර නාමය සහ සම්බන්ධතා විස්තර."
+        },
+        {
+          "heading": "අපි එකතු කරන දත්ත",
+          "text": "TODO (owner): App එක ගබඩා කරන කඩේ, Sales, Stock, Customer සහ සේවක දත්ත, සහ මේ Website එක එකතු කරන දත්ත."
+        },
+        {
+          "heading": "දත්ත ගබඩා කරන තැන",
+          "text": "TODO (owner): Cloud Database සේවාව සහ කලාපය, සහ එක් එක් කඩේ දත්ත වෙන්ව තබන ආකාරය."
+        },
+        {
+          "heading": "දත්ත තබාගන්නා කාලය",
+          "text": "TODO (owner): දත්ත කොපමණ කාලයක් තබාගන්නවාද, Subscription එක අවසන් වූ විට කුමක් වේද."
+        },
+        {
+          "heading": "ඔබේ අයිතිවාසිකම්",
+          "text": "TODO (owner): කඩයකට තම දත්තවල පිටපතක් ලබාගැනීමට හෝ මකා දැමීමට ඉල්ලීම් කරන ආකාරය."
+        }
+      ]
+    },
+    "terms": {
+      "title": "සේවා කොන්දේසි | Smart Cashier POS",
+      "description": "Smart Cashier POS සහ එහි Subscription භාවිතා කිරීමේ කොන්දේසි.",
+      "h1": "සේවා කොන්දේසි",
+      "intro": "TODO (owner): මෙම කොන්දේසි බලපැවැත්වෙන දිනය එක් කරන්න.",
+      "sections": [
+        {
+          "heading": "සේවාව",
+          "text": "TODO (owner): Subscription එකට ඇතුළත් දේ."
+        },
+        {
+          "heading": "අත්හදා බැලීම, ගෙවීම සහ අවලංගු කිරීම",
+          "text": "TODO (owner): අත්හදා බැලීමේ කොන්දේසි, ගෙවීම්, මුදල් ආපසු දීම සහ අවලංගු කරන ආකාරය."
+        },
+        {
+          "heading": "වගකීම",
+          "text": "TODO (owner): නීතිඥයෙකු විසින් ලියූ හෝ පරීක්ෂා කළ නීතිමය පාඨය."
+        }
+      ]
+    },
+    "notFound": {
+      "title": "පිටුව සොයාගත නොහැක | Smart Cashier POS",
+      "description": "මෙම පිටුව නොපවතී.",
+      "h1": "පිටුව සොයාගත නොහැක",
+      "text": "ඔබ ඉල්ලූ පිටුව නොපවතී, නැත්නම් වෙනත් තැනකට ගෙන ගොස් ඇත.",
+      "home": "මුල් පිටුවට යන්න"
+    }
+  },
   "footer": {
     "nav": "පහළ මෙනුව",
     "tagline": "ශ්‍රී ලංකාවේ කඩ සාප්පු සඳහා සරල POS පද්ධතියක්.",
     "copyright": "© {year} Smart Cashier · ශ්‍රී ලංකාවේ නිෂ්පාදිතයි",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "pages": "පිටු",
+    "contact": "අමතන්න",
+    "about": "අප ගැන",
+    "privacy": "පෞද්ගලිකත්වය",
+    "terms": "කොන්දේසි"
   },
   "whatsapp": {
     "fab": "WhatsApp හරහා අපට Message එකක් එවන්න",

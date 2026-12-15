@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Smart Cashier — Point of sale for Windows",
-    "description": "Smart Cashier: sales, returns, stock in batches, wholesale prices, repairs, installments and suppliers in one simple Windows app. Every counter shares the same live data. Free 7-day trial."
+    "title": "Smart Cashier POS — Windows POS System for Sri Lankan Shops",
+    "description": "Windows POS for Sri Lankan shops: billing, batch stock, IMEI tracking, repairs, installments and multi-counter sync. Free 7-day trial."
   },
   "language": {
     "label": "Language",
@@ -16,6 +16,7 @@
     "counters": "Multi-counter",
     "repairs": "Repairs",
     "pricing": "Pricing",
+    "faq": "FAQ",
     "download": "Download",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -156,6 +157,23 @@
       "branches": { "one": "{count} branch", "other": "{count} branches" },
       "perYear": "{price}/year",
       "perMonth": "{price}/mo"
+    },
+    "summary": {
+      "title": "Price list",
+      "base": "Base subscription",
+      "baseValue": "{price} a month · {counters} counter and {users} staff logins included",
+      "bills": "Bills per month",
+      "billsValue": "{min} to {max} a month, by number of bills",
+      "extraCounter": "Each extra counter (PC)",
+      "extraUser": "Each extra staff login",
+      "perMonthValue": "{price} a month",
+      "shopSize": "Shop size",
+      "shopSizeValue": "Small ×{small} · Medium ×{medium} · Large ×{large}",
+      "branches": "Branches",
+      "branchesValue": "Price × number of branches",
+      "annual": "Annual billing",
+      "annualValue": "Pay for {charged} months, get {given} ({free} months free)",
+      "note": "Estimates only. Contact us on WhatsApp for an exact quote for your shop."
     }
   },
   "videos": {
@@ -171,11 +189,129 @@
     "allReleases": "All releases",
     "installer": "Windows installer (.exe)"
   },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions shop owners ask.",
+    "items": [
+      { "id": "what", "q": "What is Smart Cashier POS?", "a": "Smart Cashier POS is a Windows point-of-sale app for Sri Lankan shops, especially mobile phone and repair shops. It handles sales, returns, batch stock, IMEI numbers, repairs, installments and suppliers, and every counter PC shares one cloud database." },
+      { "id": "cost", "q": "How much does Smart Cashier cost?", "a": "A medium-size shop with one counter pays about {typical} a month. The price depends on shop size, counters, staff logins, bills per month and branches. Annual billing gives 2 months free. Contact us on WhatsApp for an exact quote." },
+      { "id": "trial", "q": "Is there a free trial? Do I need a credit card?", "a": "Yes, you can try every feature free for 7 days, and you do not need a credit card. Download the Windows installer, install it on your counter PC and start." },
+      { "id": "offline", "q": "Does Smart Cashier work without internet?", "a": "Yes. Smart Cashier keeps working when the internet is down, and it syncs with your shop's cloud database when the internet is back." },
+      { "id": "counters", "q": "Can I use it on more than one PC or counter?", "a": "Yes. Add as many counters as you need, and every PC in the shop works from the same live data. One counter is included; each extra counter is {counter} a month." },
+      { "id": "imei", "q": "Can it track IMEI numbers for mobile phones?", "a": "Yes. Scan or search an IMEI at checkout, track IMEIs one by one in each stock batch, and find a past sale by its IMEI for a return or exchange." },
+      { "id": "repairs", "q": "Can I manage phone repair jobs with it?", "a": "Yes. Each device gets a repair ticket with the customer, the fault and the status, from received to delivered. Parts come out of stock at their batch cost, so reports show the real profit on each repair." },
+      { "id": "wholesale", "q": "Does it support wholesale prices and installments?", "a": "Yes, both. Mark a customer as wholesale and the till charges each batch's wholesale price for them. For installments, set a plan, record each payment and see who still owes what." },
+      { "id": "sinhala", "q": "Is Smart Cashier available in Sinhala?", "a": "This website is in English and Sinhala. The app screens are in English for now." },
+      { "id": "computer", "q": "What computer do I need?", "a": "A PC with Windows 10 or Windows 11. Contact us on WhatsApp to check that your receipt printer or barcode scanner will work." },
+      { "id": "mobileApp", "q": "Is there a mobile phone app?", "a": "Not yet. Smart Cashier is a Windows app for counter PCs. There is no Android or iPhone app for now." },
+      { "id": "data", "q": "Is my shop's data kept separate from other shops?", "a": "Yes. Each shop has its own cloud database, never mixed with another store's data. Each staff member signs in with their own login, and the activity log shows every change." }
+    ]
+  },
+  "pages": {
+    "breadcrumbHome": "Home",
+    "features": {
+      "title": "Smart Cashier POS Features — Billing, Stock, IMEI, Repairs",
+      "description": "Every Smart Cashier POS feature: fast checkout, batch stock, IMEI tracking, wholesale prices, returns, GRNs, repairs, installments, profit reports.",
+      "h1": "Smart Cashier POS features",
+      "intro": "One Windows app for sales, returns, stock in batches, wholesale prices, repairs, installments and suppliers. Every counter in the shop shares the same live data."
+    },
+    "pricing": {
+      "title": "Smart Cashier POS Pricing — POS System Price in Sri Lanka",
+      "description": "See what Smart Cashier POS costs your shop in Sri Lanka. Base price, counters, staff logins, bill volume and branches. Annual billing gives 2 months free.",
+      "h1": "Smart Cashier POS pricing",
+      "intro": "Prices are in Sri Lankan rupees, per month. Use the calculator for an estimate, or see the full price list below it.",
+      "faqTitle": "Pricing questions"
+    },
+    "download": {
+      "title": "Download Smart Cashier POS for Windows 10 & 11",
+      "description": "Download the Smart Cashier POS installer for Windows 10 and 11. Try every feature free for 7 days. No credit card needed.",
+      "h1": "Download Smart Cashier POS for Windows",
+      "intro": "Install Smart Cashier on your counter PC and try every feature free for 7 days. No credit card needed.",
+      "version": "Latest version",
+      "size": "Download size",
+      "requirements": "Works on",
+      "requirementsValue": "Windows 10 and Windows 11",
+      "internet": "Internet",
+      "internetValue": "Needed to sync counters. Keeps working offline and catches up later.",
+      "stepsTitle": "How to install",
+      "steps": [
+        "Download the Windows installer (.exe).",
+        "Open the file and follow the steps to install Smart Cashier.",
+        "Start Smart Cashier and begin your free 7-day trial."
+      ],
+      "help": "Need help installing? Message us on WhatsApp."
+    },
+    "mobileShop": {
+      "title": "Mobile Shop POS System in Sri Lanka | Smart Cashier POS",
+      "description": "POS system for mobile phone shops in Sri Lanka: IMEI tracking, repair tickets, installments, wholesale prices and accessory stock in batches.",
+      "h1": "POS system for mobile phone shops in Sri Lanka",
+      "intro": "TODO (owner): review this text. Smart Cashier POS tracks every phone by IMEI, keeps accessories in stock batches with their own cost, runs repair tickets and installments, and gives wholesale customers their own prices.",
+      "featuresTitle": "Made for phone and accessory shops"
+    },
+    "repairShop": {
+      "title": "Phone Repair Shop Software for Sri Lanka | Smart Cashier POS",
+      "description": "Phone repair shop software: repair tickets, job status from received to delivered, parts from stock at batch cost, warranty claims and repair profit.",
+      "h1": "Phone repair shop software",
+      "intro": "TODO (owner): review this text. Every device that comes in gets a job ticket with the customer, the fault and the status. Parts come out of stock at batch cost, so you see the real profit on every repair."
+    },
+    "contact": {
+      "title": "Contact Smart Cashier POS — Demo, Price Quote and Help",
+      "description": "Contact Smart Cashier POS on WhatsApp, by phone or by email for a demo, a price quote for your shop or help with the app.",
+      "h1": "Contact Smart Cashier",
+      "intro": "Ask for a demo, an exact price for your shop, or help with the app. WhatsApp is the fastest way to reach us."
+    },
+    "about": {
+      "title": "About Smart Cashier POS",
+      "description": "About Smart Cashier POS, a Windows point-of-sale app made in Sri Lanka for Sri Lankan shops.",
+      "h1": "About Smart Cashier",
+      "intro": "Smart Cashier is a point-of-sale app for Sri Lankan shops, made in Sri Lanka.",
+      "sections": [
+        { "heading": "Who we are", "text": "TODO (owner): who builds Smart Cashier, and since when." },
+        { "heading": "Business details", "text": "TODO (owner): registered business name, registration number and address." }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy | Smart Cashier POS",
+      "description": "How Smart Cashier POS collects, stores and protects your shop's data.",
+      "h1": "Privacy policy",
+      "intro": "TODO (owner): add the date this policy applies from.",
+      "sections": [
+        { "heading": "Who is responsible for your data", "text": "TODO (owner): the business name and contact details of the data controller." },
+        { "heading": "What data we collect", "text": "TODO (owner): the shop, sales, stock, customer and staff data the app stores, and any data this website collects." },
+        { "heading": "Where the data is stored", "text": "TODO (owner): the cloud database provider and region, and how each shop's data is kept separate." },
+        { "heading": "How long we keep it", "text": "TODO (owner): how long data is kept, and what happens when a subscription ends." },
+        { "heading": "Your rights", "text": "TODO (owner): how a shop can get a copy of its data or ask for it to be deleted." }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service | Smart Cashier POS",
+      "description": "The terms for using Smart Cashier POS and its subscription.",
+      "h1": "Terms of service",
+      "intro": "TODO (owner): add the date these terms apply from.",
+      "sections": [
+        { "heading": "The service", "text": "TODO (owner): what the subscription includes." },
+        { "heading": "Trial, payment and cancellation", "text": "TODO (owner): trial terms, billing, refunds and how to cancel." },
+        { "heading": "Liability", "text": "TODO (owner): legal text, written or checked by a lawyer." }
+      ]
+    },
+    "notFound": {
+      "title": "Page not found | Smart Cashier POS",
+      "description": "This page does not exist.",
+      "h1": "Page not found",
+      "text": "The page you asked for does not exist or has moved.",
+      "home": "Go to the home page"
+    }
+  },
   "footer": {
     "nav": "Footer",
     "tagline": "Point of sale for Sri Lankan shops.",
     "copyright": "© {year} Smart Cashier · Made in Sri Lanka",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "pages": "Pages",
+    "contact": "Contact",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms"
   },
   "whatsapp": {
     "fab": "Chat with us on WhatsApp",

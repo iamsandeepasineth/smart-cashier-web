@@ -1,18 +1,25 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useI18n, type TextKey } from "../i18n";
+import { useI18n, type Lang, type TextKey } from "../i18n";
+import { pageHref } from "../config/routes";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Wordmark } from "./ui";
 
-const LINKS: { href: string; label: TextKey }[] = [
-  { href: "#features", label: "nav.features" },
-  { href: "#counters", label: "nav.counters" },
-  { href: "#repairs", label: "nav.repairs" },
-  { href: "#pricing", label: "nav.pricing" },
-];
+/** Real pages where they exist, sections of the home page otherwise. */
+export function navLinks(lang: Lang): { href: string; label: TextKey }[] {
+  return [
+    { href: pageHref(lang, "features"), label: "nav.features" },
+    { href: pageHref(lang, "home", "#counters"), label: "nav.counters" },
+    { href: pageHref(lang, "home", "#repairs"), label: "nav.repairs" },
+    { href: pageHref(lang, "pricing"), label: "nav.pricing" },
+    { href: pageHref(lang, "home", "#faq"), label: "nav.faq" },
+  ];
+}
 
 export function Nav() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const LINKS = navLinks(lang);
+  const download = pageHref(lang, "download");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,7 +37,7 @@ export function Nav() {
       }`}
     >
       <nav aria-label={t("nav.main")} className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
-        <a href="#top" aria-label={t("nav.home")} className="flex items-center py-1 no-underline">
+        <a href={pageHref(lang, "home")} className="flex items-center py-1 no-underline">
           <Wordmark className="text-[25px]" />
         </a>
 
@@ -41,7 +48,7 @@ export function Nav() {
             </a>
           ))}
           <LanguageSwitcher />
-          <a href="#download" className="inline-flex h-11 items-center rounded-full bg-brand px-5 font-semibold text-white no-underline transition-colors hover:bg-brand-2">
+          <a href={download} className="inline-flex h-11 items-center rounded-full bg-brand px-5 font-semibold text-white no-underline transition-colors hover:bg-brand-2">
             {t("nav.download")}
           </a>
         </div>
@@ -68,7 +75,7 @@ export function Nav() {
               {t(l.label)}
             </a>
           ))}
-          <a href="#download" onClick={() => setOpen(false)} className="mt-4 flex h-12 items-center justify-center rounded-full bg-brand font-semibold text-white no-underline">
+          <a href={download} onClick={() => setOpen(false)} className="mt-4 flex h-12 items-center justify-center rounded-full bg-brand font-semibold text-white no-underline">
             {t("nav.download")}
           </a>
         </div>

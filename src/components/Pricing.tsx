@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Info } from "lucide-react";
 import { PRICING, PRICING_DEFAULTS } from "../config/pricing";
 import { calculatePrice, formatRs, type PriceInput, type PriceResult } from "../lib/pricing";
@@ -6,6 +6,8 @@ import { useCountUp } from "../lib/motion";
 import { hasWhatsApp, whatsappLink } from "../lib/whatsapp";
 import { useI18n } from "../i18n";
 import { ArrowIcon, Eyebrow, H2, Reveal, WhatsAppIcon, section } from "./ui";
+import { PriceList } from "./PriceList";
+import { useIsoLayoutEffect } from "../lib/ssr";
 
 type Row = { label: string; amount: string; strong?: boolean; good?: boolean };
 type I18n = ReturnType<typeof useI18n>;
@@ -258,6 +260,8 @@ export function Pricing() {
           )}
         </div>
       </div>
+
+      <PriceList />
     </section>
   );
 }
@@ -289,7 +293,7 @@ function Stepper(props: { label: string; hint: string; value: number; min: numbe
 function FitText({ text, max = 16, min = 11 }: { text: string; max?: number; min?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = ref.current;
     const box = el?.parentElement;
     if (!el || !box) return;
