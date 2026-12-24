@@ -2,6 +2,7 @@ import { Hero } from "../components/Hero";
 import { Features } from "../components/Features";
 import { MultiCounter } from "../components/MultiCounter";
 import { Repairs } from "../components/Repairs";
+import { Care } from "../components/Care";
 import { Pricing } from "../components/Pricing";
 import { Videos } from "../components/Videos";
 import { Faq } from "../components/Faq";
@@ -15,6 +16,7 @@ export function HomePage({ release }: { release: ReleaseInfo }) {
       <Features />
       <MultiCounter />
       <Repairs />
+      <Care />
       <Pricing />
       <Videos />
       <Faq />

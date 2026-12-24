@@ -15,7 +15,7 @@ const ICON = `${import.meta.env.BASE_URL}icon.svg`;
  */
 const STATIC_SCREEN =
   `<img src="${import.meta.env.BASE_URL}demo-screen.webp" width="1080" height="624" loading="lazy" decoding="async" ` +
-  `alt="Smart Cashier POS checkout screen: product search, stock levels for each product, and the cart with total and Checkout button" ` +
+  `alt="Cashier Suite POS checkout screen: product search, stock levels for each product, and the cart with total and Checkout button" ` +
   `style="display:block;width:100%;height:auto" />`;
 
 // Same menu, in the same order, as the desktop app (apps/desktop/src/layout/AppLayout.tsx).
@@ -50,7 +50,7 @@ const COMPACT_SCALE = 0.5;
 const inert = (on: boolean) => (on ? ({ inert: "" } as Record<string, string>) : {});
 
 /**
- * A faithful, interactive replica of the real Smart Cashier "Current Sale" screen.
+ * A faithful, interactive replica of the real Cashier Suite "Current Sale" screen.
  * It is always laid out like the desktop app, then scaled to fit the available width,
  * so phones and tablets see the same screen as a computer.
  *
@@ -95,7 +95,7 @@ export function AppMockup({ sale }: { sale: DemoSale }) {
       <div
         role="region"
         lang="en"
-        aria-label="Interactive Smart Cashier demo with sample data"
+        aria-label="Interactive Cashier Suite demo with sample data"
         className="origin-top-left overflow-hidden border border-black/10 bg-app-bg font-app text-app-fg"
         style={{ width: DESIGN_W, height: DESIGN_H, transform: `scale(${scale})`, borderRadius: 14 / scale }}
       >
@@ -118,7 +118,7 @@ function TitleBar() {
     <div className="flex items-center justify-between border-b border-app-border/70 bg-white pl-3 text-[12px] text-app-muted select-none" style={{ height: TITLE_H }}>
       <div className="flex items-center gap-2">
         <img src={ICON} alt="" className="h-4 w-4 object-contain" />
-        <span className="font-medium text-app-fg">Smart Cashier</span>
+        <span className="font-medium text-app-fg">Cashier Suite</span>
       </div>
       <div className="flex h-full" aria-hidden="true">
         <span className="grid w-11 place-items-center"><Minus size={13} /></span>

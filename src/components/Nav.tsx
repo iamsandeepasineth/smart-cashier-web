@@ -11,6 +11,7 @@ export function navLinks(lang: Lang): { href: string; label: TextKey }[] {
     { href: pageHref(lang, "features"), label: "nav.features" },
     { href: pageHref(lang, "home", "#counters"), label: "nav.counters" },
     { href: pageHref(lang, "home", "#repairs"), label: "nav.repairs" },
+    { href: pageHref(lang, "home", "#support"), label: "nav.care" },
     { href: pageHref(lang, "pricing"), label: "nav.pricing" },
     { href: pageHref(lang, "home", "#faq"), label: "nav.faq" },
   ];

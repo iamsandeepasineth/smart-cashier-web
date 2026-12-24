@@ -6,7 +6,7 @@
   --font-display: "Inter Tight Variable", "Inter Variable", "Noto Sans Sinhala Variable", system-ui, sans-serif;
   --font-app: "Inter Variable", system-ui, sans-serif;
 
-  /* Site: Smart Cashier brand (emerald + gold, from the app icon) */
+  /* Site: Cashier Suite brand (emerald + gold, from the app icon) */
   --color-ink: #0b2e20;        /* deep forest: headings, dark panels */
   --color-ink-2: #123d2b;
   --color-ink-line: #1d4d38;
@@ -25,7 +25,7 @@
   --color-good-on-dark: #7fd8a6;
   --color-whatsapp: #25d366;
 
-  /* Real Smart Cashier app (from POS/src/index.css) */
+  /* Real Cashier Suite app (from POS/src/index.css) */
   --color-app-bg: #fdf8f7;
   --color-app-fg: #1c1b1b;
   --color-app-low: #f7f3f2;

@@ -204,6 +204,6 @@ async function warm() {
 }
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Smart Cashier site on port ${PORT}${CANONICAL_HOST ? `, canonical host ${CANONICAL_HOST}` : ""}`);
+  console.log(`Cashier Suite site on port ${PORT}${CANONICAL_HOST ? `, canonical host ${CANONICAL_HOST}` : ""}`);
   warm().catch((err) => console.warn("Could not pre-compress files:", err.message));
 });
