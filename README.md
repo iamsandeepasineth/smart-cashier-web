@@ -17,7 +17,7 @@ npm run dev            # local preview at http://localhost:5173
 | Variable | What it does |
 |---|---|
 | `VITE_WHATSAPP_NUMBER` | WhatsApp Business number, digits only, e.g. `94721251002` |
-| `VITE_CONTACT_PHONE` | Phone shown in the footer (hidden if empty) |
+| `VITE_CONTACT_PHONE` | Phone numbers shown in the footer and on the contact page, separated by commas (hidden if empty) |
 | `VITE_CONTACT_EMAIL` | Email shown in the footer (hidden if empty) |
 | `VITE_GITHUB_REPO` | Public releases repo. The site links the latest `.exe` automatically |
 | `VITE_DOWNLOAD_URL` | Fallback download link if the GitHub lookup fails |

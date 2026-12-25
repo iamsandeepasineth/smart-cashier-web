@@ -5,7 +5,7 @@ import { ENV } from "../config/env";
 import { PRICING } from "../config/pricing";
 import { ROUTES, isLive, localePath, routeById, type RouteId } from "../config/routes";
 import {
-  BRAND, DISAMBIGUATION, FORMER_NAMES, LOGO, OG_IMAGE, OG_IMAGE_ALT, OPERATING_SYSTEMS, SITE_NAME, SITE_URL, absUrl,
+  BRAND, DISAMBIGUATION, LOGO, OG_IMAGE, OG_IMAGE_ALT, OPERATING_SYSTEMS, SITE_NAME, SITE_URL, absUrl,
 } from "../config/site";
 import { LANGUAGES, MESSAGES, type Lang, type Messages } from "../i18n";
 import { TYPICAL_MONTHLY, faqItems, pageFaq } from "../lib/content";
@@ -38,27 +38,27 @@ function featureList(m: Messages) {
 /** Organization, WebSite and SoftwareApplication: the same on every page, with stable @ids. */
 function siteGraph(release: ReleaseInfo) {
   const en = MESSAGES.en;
-  const phone = ENV.phone.replace(/[^\d+]/g, "");
+  const phones = ENV.phones.map((p) => p.tel);
   const sameAs = [ENV.releasesPageUrl].filter(Boolean);
   return [
     {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: [BRAND, ...FORMER_NAMES],
+      alternateName: BRAND,
       url: `${SITE_URL}/`,
       logo: { "@type": "ImageObject", url: absUrl(LOGO), width: 512, height: 512 },
       disambiguatingDescription: DISAMBIGUATION,
-      ...(phone || ENV.email
+      ...(phones.length || ENV.email
         ? {
-            contactPoint: {
+            contactPoint: (phones.length ? phones : [""]).map((telephone) => ({
               "@type": "ContactPoint",
               contactType: "sales",
-              ...(phone ? { telephone: phone } : {}),
+              ...(telephone ? { telephone } : {}),
               ...(ENV.email ? { email: ENV.email } : {}),
               areaServed: "LK",
               availableLanguage: ["English", "Sinhala"],
-            },
+            })),
           }
         : {}),
       ...(sameAs.length ? { sameAs } : {}),
@@ -67,7 +67,7 @@ function siteGraph(release: ReleaseInfo) {
       "@type": "WebSite",
       "@id": SITE_ID,
       name: BRAND,
-      alternateName: [SITE_NAME, ...FORMER_NAMES],
+      alternateName: SITE_NAME,
       url: `${SITE_URL}/`,
       inLanguage: ["en", "si"],
       publisher: { "@id": ORG_ID },
@@ -76,7 +76,7 @@ function siteGraph(release: ReleaseInfo) {
       "@type": "SoftwareApplication",
       "@id": SOFTWARE_ID,
       name: BRAND,
-      alternateName: [SITE_NAME, ...FORMER_NAMES],
+      alternateName: SITE_NAME,
       url: `${SITE_URL}/`,
       description: en.meta.description,
       disambiguatingDescription: DISAMBIGUATION,
@@ -241,7 +241,7 @@ export function llmsTxt(release: ReleaseInfo) {
   const fees = C.volumeTiers.map((v) => v.fee);
   const contact = [
     ENV.whatsappNumber ? `- WhatsApp: +${ENV.whatsappNumber} (https://wa.me/${ENV.whatsappNumber})` : "",
-    ENV.phone ? `- Phone: ${ENV.phone}` : "",
+    ...ENV.phones.map((p) => `- Phone: ${p.label}`),
     ENV.email ? `- Email: ${ENV.email}` : "",
   ].filter(Boolean);
   const pages = livePages()
@@ -277,7 +277,7 @@ export function llmsTxt(release: ReleaseInfo) {
     `- Shop size multiplies the price: ${C.shopTypes.map((s) => `${s.label} ×${s.factor}`).join(", ")}. Branches multiply it again.`,
     `- Annual billing: pay for ${C.annual.monthsCharged} months, get ${C.annual.monthsGiven}.`,
     `- A medium-size shop with one counter pays about ${formatRs(TYPICAL_MONTHLY)} a month.`,
-    "- These are estimates. Contact Cashier Suite on WhatsApp for an exact quote.",
+    "- These are estimates. Contact Smart Cashier on WhatsApp for an exact quote.",
     "",
     "## Free trial and download",
     "",

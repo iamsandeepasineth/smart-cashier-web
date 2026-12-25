@@ -56,14 +56,14 @@ export const btnWhite =
 
 export const section = "mx-auto max-w-[1240px] px-4 sm:px-8";
 
-/** "CashierSuite" text logo. Its text reads "CashierSuite". `onDark` switches to the light colors. */
+/** "SmartCashier" text logo. Its text reads "SmartCashier". `onDark` switches to the light colors. */
 export function Wordmark({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <span className={`inline-flex items-baseline whitespace-nowrap font-display leading-none tracking-[-0.04em] ${className}`}>
-      <span className={`font-semibold ${onDark ? "text-[#4fd394]" : "text-brand"}`}>Cashier</span>
+      <span className={`font-semibold ${onDark ? "text-[#4fd394]" : "text-brand"}`}>Smart</span>
       <span className={`ml-[.06em] font-extrabold ${onDark ? "text-white" : "text-ink"}`}>
         {/* A real "i" for search engines and screen readers; CSS draws the dotless "ı" and the gold coin over it. */}
-        Su<span className="wm-i"><span className="wm-i-letter">i</span><span className="wm-coin" aria-hidden="true" /></span>te
+        Cash<span className="wm-i"><span className="wm-i-letter">i</span><span className="wm-coin" aria-hidden="true" /></span>er
       </span>
     </span>
   );

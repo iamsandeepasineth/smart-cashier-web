@@ -21,7 +21,6 @@ export function Footer() {
     ...navLinks(lang),
     ...PAGES.filter((p) => isLive(p.id)).map((p) => ({ href: pageHref(lang, p.id), label: p.label })),
   ];
-  const tel = ENV.phone.replace(/[^\d+]/g, "");
   // Phones/tablets: full-width tappable pills. Desktop: plain inline links.
   const contact =
     "inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-line-3 bg-white px-4 text-ink no-underline transition-colors hover:border-ink " +
@@ -60,11 +59,11 @@ export function Footer() {
               <span className="text-whatsapp lg:text-inherit"><WhatsAppIcon size={16} /></span> {t("footer.whatsapp")}
             </a>
           )}
-          {ENV.phone && (
-            <a href={`tel:${tel}`} className={contact}>
-              <Phone size={15} className="shrink-0" /> <span className="truncate">{ENV.phone}</span>
+          {ENV.phones.map((p) => (
+            <a key={p.tel} href={`tel:${p.tel}`} className={contact}>
+              <Phone size={15} className="shrink-0" /> <span className="truncate">{p.label}</span>
             </a>
-          )}
+          ))}
           {ENV.email && (
             <a href={`mailto:${ENV.email}`} className={contact}>
               <Mail size={15} className="shrink-0" /> <span className="truncate">{ENV.email}</span>
