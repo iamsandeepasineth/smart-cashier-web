@@ -126,7 +126,6 @@ export function RepairShopPage({ release }: P) {
 export function ContactPage() {
   const { m, t } = useI18n();
   const P = m.pages.contact;
-  const tel = ENV.phone.replace(/[^\d+]/g, "");
   const card = "flex min-h-16 items-center gap-3 rounded-2xl border border-line-2 bg-white px-5 py-4 font-semibold text-ink no-underline hover:border-ink";
   return (
     <>
@@ -138,11 +137,11 @@ export function ContactPage() {
               <span className="text-whatsapp"><WhatsAppIcon size={22} /></span> {t("footer.whatsapp")}
             </a>
           )}
-          {ENV.phone && (
-            <a href={`tel:${tel}`} className={card}>
-              <Phone size={20} /> {ENV.phone}
+          {ENV.phones.map((p) => (
+            <a key={p.tel} href={`tel:${p.tel}`} className={card}>
+              <Phone size={20} /> {p.label}
             </a>
-          )}
+          ))}
           {ENV.email && (
             <a href={`mailto:${ENV.email}`} className={card}>
               <Mail size={20} /> <span className="truncate">{ENV.email}</span>

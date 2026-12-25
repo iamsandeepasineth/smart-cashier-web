@@ -15,6 +15,7 @@
     "features": "Features",
     "counters": "Multi-counter",
     "repairs": "Repairs",
+    "care": "Support",
     "pricing": "Pricing",
     "faq": "FAQ",
     "download": "Download",
@@ -59,6 +60,17 @@
       "title": "Multi-counter sync",
       "text": "Every PC in the shop works from the same data, kept in a cloud database for your shop alone. Keeps working offline and catches up when the internet is back."
     }
+  },
+  "care": {
+    "eyebrow": "Customer care",
+    "title": "Fast help, whenever your shop needs it.",
+    "text": "You're never on your own. Problems get fixed fast, the app gets better every month, and we train your staff for free.",
+    "items": [
+      { "id": "fixes", "title": "Issues fixed within 2–7 days", "text": "Report a problem from inside the app. We fix it, and the fix reaches your PCs as an automatic update, usually within 2 to 7 days." },
+      { "id": "updates", "title": "Major updates every month", "text": "A major update with new features every month, installed automatically." },
+      { "id": "training", "title": "Free staff training", "text": "We train your employees to use the software, free of charge." },
+      { "id": "support", "title": "24x7 customer support", "text": "Call or WhatsApp us any time, day or night." }
+    ]
   },
   "counters": {
     "eyebrow": "Multi-counter",
@@ -204,6 +216,7 @@
       { "id": "sinhala", "q": "Is Smart Cashier available in Sinhala?", "a": "This website is in English and Sinhala. The app screens are in English for now." },
       { "id": "computer", "q": "What computer do I need?", "a": "A PC with Windows 10 or Windows 11. Contact us on WhatsApp to check that your receipt printer or barcode scanner will work." },
       { "id": "mobileApp", "q": "Is there a mobile phone app?", "a": "Not yet. Smart Cashier is a Windows app for counter PCs. There is no Android or iPhone app for now." },
+      { "id": "support", "q": "What support and updates do I get?", "a": "24x7 customer support by phone and WhatsApp, free training for your staff, issues fixed within 2 to 7 days, and a major update with new features every month. Updates install automatically." },
       { "id": "data", "q": "Is my shop's data kept separate from other shops?", "a": "Yes. Each shop has its own cloud database, never mixed with another store's data. Each staff member signs in with their own login, and the activity log shows every change." }
     ]
   },

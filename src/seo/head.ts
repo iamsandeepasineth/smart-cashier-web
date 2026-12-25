@@ -38,7 +38,7 @@ function featureList(m: Messages) {
 /** Organization, WebSite and SoftwareApplication: the same on every page, with stable @ids. */
 function siteGraph(release: ReleaseInfo) {
   const en = MESSAGES.en;
-  const phone = ENV.phone.replace(/[^\d+]/g, "");
+  const phones = ENV.phones.map((p) => p.tel);
   const sameAs = [ENV.releasesPageUrl].filter(Boolean);
   return [
     {
@@ -49,16 +49,16 @@ function siteGraph(release: ReleaseInfo) {
       url: `${SITE_URL}/`,
       logo: { "@type": "ImageObject", url: absUrl(LOGO), width: 512, height: 512 },
       disambiguatingDescription: DISAMBIGUATION,
-      ...(phone || ENV.email
+      ...(phones.length || ENV.email
         ? {
-            contactPoint: {
+            contactPoint: (phones.length ? phones : [""]).map((telephone) => ({
               "@type": "ContactPoint",
               contactType: "sales",
-              ...(phone ? { telephone: phone } : {}),
+              ...(telephone ? { telephone } : {}),
               ...(ENV.email ? { email: ENV.email } : {}),
               areaServed: "LK",
               availableLanguage: ["English", "Sinhala"],
-            },
+            })),
           }
         : {}),
       ...(sameAs.length ? { sameAs } : {}),
@@ -241,7 +241,7 @@ export function llmsTxt(release: ReleaseInfo) {
   const fees = C.volumeTiers.map((v) => v.fee);
   const contact = [
     ENV.whatsappNumber ? `- WhatsApp: +${ENV.whatsappNumber} (https://wa.me/${ENV.whatsappNumber})` : "",
-    ENV.phone ? `- Phone: ${ENV.phone}` : "",
+    ...ENV.phones.map((p) => `- Phone: ${p.label}`),
     ENV.email ? `- Email: ${ENV.email}` : "",
   ].filter(Boolean);
   const pages = livePages()

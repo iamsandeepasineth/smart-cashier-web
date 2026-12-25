@@ -18,6 +18,7 @@
     "features": "විශේෂාංග",
     "counters": "Multi-counter පහසුකම",
     "repairs": "Repair වැඩ",
+    "care": "Support",
     "pricing": "මිල ගණන්",
     "faq": "නිතර අසන ප්‍රශ්න",
     "download": "Download",
@@ -92,6 +93,17 @@
       "title": "සියලුම Counter එකට එකම දත්ත",
       "text": "කඩේ තියෙන හැම PC එකකින්ම එකම Stock සහ Sales විස්තර බලන්න පුළුවන්. එක Counter එකකින් Sale එකක් කළොත් අනිත් Counter වලත් ඒ වෙනස පෙන්වනවා. Internet නැති වෙලාවටත් වැඩ කරන්න පුළුවන්. Internet ආයෙත් ලැබුණාම දත්ත Sync වෙනවා."
     }
+  },
+  "care": {
+    "eyebrow": "Customer Care",
+    "title": "ඔබේ කඩේට අවශ්‍ය ඕනෑම වෙලාවක ඉක්මන් උදව්.",
+    "text": "ඔබ කවදාවත් තනියම නෙවෙයි. ගැටලු ඉක්මනින් විසඳනවා, App එක හැම මාසෙම දියුණු වෙනවා, ඔබේ සේවකයන්ට අපි නොමිලේ පුහුණුව දෙනවා.",
+    "items": [
+      { "id": "fixes", "title": "දවස් 2–7 ඇතුළත ගැටලු විසඳනවා", "text": "App එක ඇතුළෙන්ම ගැටලුවක් Report කරන්න. අපි ඒක විසඳලා, සාමාන්‍යයෙන් දවස් 2–7 ඇතුළත ස්වයංක්‍රීය Update එකක් විදිහට ඔබේ PC වලට ලැබෙන්න සලස්වනවා." },
+      { "id": "updates", "title": "හැම මාසෙම Major Updates", "text": "අලුත් Features සහිත Major Update එකක් හැම මාසෙම, ස්වයංක්‍රීයව Install වෙනවා." },
+      { "id": "training", "title": "සේවකයන්ට නොමිලේ පුහුණුව", "text": "Software එක භාවිතා කරන හැටි ඔබේ සේවකයන්ට අපි නොමිලේ උගන්වනවා." },
+      { "id": "support", "title": "24x7 Customer Support", "text": "දවල් රෑ ඕනෑම වෙලාවක අපිට Call කරන්න හෝ WhatsApp කරන්න." }
+    ]
   },
   "counters": {
     "eyebrow": "Multi-counter පහසුකම",
@@ -326,6 +338,11 @@
         "id": "mobileApp",
         "q": "Mobile Phone App එකක් තියෙනවද?",
         "a": "තවම නැහැ. Smart Cashier කියන්නේ Counter PC සඳහා හදපු Windows App එකක්. දැනට Android හෝ iPhone App එකක් නැහැ."
+      },
+      {
+        "id": "support",
+        "q": "මට ලැබෙන Support සහ Updates මොනවද?",
+        "a": "Phone සහ WhatsApp හරහා 24x7 Customer Support, ඔබේ සේවකයන්ට නොමිලේ පුහුණුව, දවස් 2–7 ඇතුළත ගැටලු විසඳීම, සහ හැම මාසෙම අලුත් Features සහිත Major Update එකක්. Updates ස්වයංක්‍රීයව Install වෙනවා."
       },
       {
         "id": "data",
